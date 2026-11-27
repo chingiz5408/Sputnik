@@ -230,6 +230,19 @@ td:last-child,th:last-child{text-align:right}
 .nitem .nt{color:var(--mut);font-size:11.5px;margin-top:4px;display:block}
 .nb .nf{padding:14px 18px;border-top:1px solid var(--line)}
 .nb .nf .btn{width:100%;margin:0}
+/* Pagination */
+.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+.pager .pinfo{font-size:12.5px;color:var(--mut)}
+.pager .pbtns{display:flex;gap:6px}
+.pager button{min-width:34px;height:34px;padding:0 8px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:13px}
+.pager button.cur{background:var(--pri);border-color:var(--pri);color:#fff}
+.pager button:disabled{opacity:.4;cursor:not-allowed}
+/* Ball popup */
+.tip-pop{position:fixed;z-index:70;width:230px;background:var(--ink);color:var(--bg);font-size:12px;line-height:1.55;font-weight:500;padding:12px 13px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(6px);transition:.15s;pointer-events:none}
+.tip-pop.on{opacity:1;visibility:visible;transform:none}
+.tip-pop b{display:block;margin-bottom:4px;font-size:12.5px;color:#fff}
+.tip-pop .row{display:flex;justify-content:space-between;gap:10px}
+.tip-pop .row span:first-child{color:rgba(255,255,255,.7)}
 /* Ultrakeng ekran: kontentni cheklash */
 header{padding-left:max(24px,calc((100vw - 1280px)/2));padding-right:max(24px,calc((100vw - 1280px)/2))}
 main{max-width:1280px}
@@ -313,6 +326,7 @@ main{max-width:1280px}
     <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>Natijalar tarixi</div>
     <div class="tabs" id="tabs" role="group" aria-label="Bosqich"></div>
     <div class="tw"><table><thead><tr><th>Test</th><th>Bosqich</th><th>Sana</th><th>Natija</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="pager" id="pg"></div>
     <div class="empty" id="em" hidden>Tanlangan davrda natija topilmadi.</div>
   </section>
 </main>
@@ -349,6 +363,8 @@ main{max-width:1280px}
     <div class="nf"><button class="btn fill" id="nr">Hammasini o‘qish</button></div>
   </div>
 </div>
+
+<div class="tip-pop" id="tipPop"></div>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -471,16 +487,8 @@ let kind='Barchasi';
 
 const inP=a=>(REF-new Date(a.d))/864e5<=days;
 const tag=a=>`
-  <span class="tag ${a.r < Math.ceil(a.total*.7) ? 'w' : ''}">
+  <span class="tag ${a.r < Math.ceil(a.total*.7) ? 'w' : ''}" data-n="${a.n}" data-c="${a.correct}" data-w="${a.wrong}" data-t="${a.total}" data-time="${a.time}">
     ${a.r*2} / ${a.total*2} ball
-
-    <span class="result-tip">
-      <b>${a.n}</b>
-      To‘g‘ri javob: ${a.correct} ta<br>
-      Noto‘g‘ri javob: ${a.wrong} ta<br>
-      Jami savol: ${a.total} ta<br>
-      Sarflangan vaqt: ${a.time}
-    </span>
   </span>
 `;
 function kpis(){
@@ -596,11 +604,13 @@ tabs.forEach((k, index) => {
     document.querySelectorAll('#tabs .tab').forEach(btn => btn.classList.remove('active'));
     b.classList.add('active');
     kind = k;
+    page = 0;
     table();
   };
   
   $('tabs').append(b);
 });
+let page=0;const PER=5;
 function table(){
 
   [...$('tabs').children].forEach(b=>{
@@ -615,7 +625,8 @@ function table(){
     (kind==='Barchasi' || a.k===kind)
   );
 
-  $('tb').innerHTML=L.map(a=>`
+  const pages=Math.ceil(L.length/PER);if(page>=pages)page=Math.max(0,pages-1);
+  $('tb').innerHTML=L.slice(page*PER,(page+1)*PER).map(a=>`
     <tr class="table-hover">
       <td>
         ${a.n}
@@ -636,9 +647,36 @@ function table(){
   `).join('');
 
   $('em').hidden=!!L.length;
+  renderPager(L.length,pages);
 }
-document.querySelectorAll('#per button').forEach(b=>b.onclick=()=>{days=+b.dataset.d;document.querySelectorAll('#per button').forEach(x=>x.setAttribute('aria-pressed',x===b));kpis();table()});
+function renderPager(total,pages){
+ if(total<=PER){$('pg').innerHTML='';return}
+ let nums='';for(let i=0;i<pages;i++)nums+=`<button data-p="${i}" class="${i===page?'cur':''}">${i+1}</button>`;
+ $('pg').innerHTML=`<span class="pinfo">${page*PER+1}–${Math.min((page+1)*PER,total)} / ${total}</span><div class="pbtns"><button data-a="-1" ${page===0?'disabled':''}>‹</button>${nums}<button data-a="1" ${page===pages-1?'disabled':''}>›</button></div>`;
+ $('pg').querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{page+=+b.dataset.a;table()});
+ $('pg').querySelectorAll('button[data-p]').forEach(b=>b.onclick=()=>{page=+b.dataset.p;table()});
+}
+document.querySelectorAll('#per button').forEach(b=>b.onclick=()=>{days=+b.dataset.d;page=0;document.querySelectorAll('#per button').forEach(x=>x.setAttribute('aria-pressed',x===b));kpis();table()});
 kpis();table();
+
+/* Ball ustiga olib borilganda kichik oyna */
+const tip=$('tipPop');
+function openTip(el){
+ const d=el.dataset;
+ tip.innerHTML=`<b>${d.n}</b><div class="row"><span>To‘g‘ri javob</span><span>${d.c} ta</span></div><div class="row"><span>Noto‘g‘ri javob</span><span>${d.w} ta</span></div><div class="row"><span>Jami savol</span><span>${d.t} ta</span></div><div class="row"><span>Sarflangan vaqt</span><span>${d.time}</span></div>`;
+ tip.classList.add('on');
+ const r=el.getBoundingClientRect();
+ const w=tip.offsetWidth,h=tip.offsetHeight;
+ let x=r.left+r.width/2-w/2;
+ x=Math.max(10,Math.min(x,innerWidth-w-10));
+ let y=r.top-h-8;
+ if(y<10)y=r.bottom+8;
+ tip.style.left=x+'px';tip.style.top=y+'px';
+}
+document.addEventListener('mouseover',e=>{const t=e.target.closest('.tag[data-n]');if(t)openTip(t)});
+document.addEventListener('mouseout',e=>{const t=e.target.closest('.tag[data-n]');if(t&&!t.contains(e.relatedTarget))tip.classList.remove('on')});
+document.addEventListener('click',e=>{const t=e.target.closest('.tag[data-n]');if(t){e.stopPropagation();openTip(t)}else if(!e.target.closest('#tipPop'))tip.classList.remove('on')});
+addEventListener('scroll',()=>tip.classList.remove('on'),{passive:true});
 </script>
 </body>
 </html>

@@ -161,6 +161,14 @@ dialog ul{margin:12px 0 4px 16px;color:var(--mut);display:grid;gap:6px;font-size
 .nb .nf{padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
 .nb .nf .btn{width:100%}
 
+/* Pagination */
+.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+.pager .pinfo{font-size:12.5px;color:var(--mut)}
+.pager .pbtns{display:flex;gap:6px}
+.pager button{min-width:34px;height:34px;padding:0 8px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:13px}
+.pager button.cur{background:var(--pri);border-color:var(--pri);color:#fff}
+.pager button:disabled{opacity:.4;cursor:not-allowed}
+
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -256,6 +264,7 @@ dialog ul{margin:12px 0 4px 16px;color:var(--mut);display:grid;gap:6px;font-size
       </article>
     </div>
     <div class="empty" id="em" hidden>Hech narsa topilmadi. Boshqa nom yoki toifani tanlang.</div>
+    <div class="pager" id="pg"></div>
   </section>
 
   <!-- So'nggi natijalar -->
@@ -342,16 +351,27 @@ const ic='<svg viewBox="0 0 24 24" style="stroke:#fff"><path d="M5 4h14v16H5zM9 
 $('res').innerHTML=R.map(r=>`<div class="res"><div class="t-ic sm" style="background:var(--pri)">${ic}</div><div><b>${r[0]}</b><small>${r[1]}</small></div><span class="tag ${cl(r[2])}">${r[2]!=null?r[2]+'%':'—'}</span></div>`).join('');
 
 /* Filtr va qidiruv */
-let f='Barchasi',qs='';
+let f='Barchasi',qs='',page=0;const PER=6;
 const cards=[...document.querySelectorAll('#grid .t')],tabs=[...document.querySelectorAll('#tabs .tab')];
 function apply(){
  tabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===f));
- let n=0;
- cards.forEach(c=>{const ok=(f==='Barchasi'||c.dataset.k===f)&&c.querySelector('h3').textContent.toLowerCase().includes(qs);c.hidden=!ok;if(ok)n++});
- $('em').hidden=n>0;
+ const filtered=cards.filter(c=>(f==='Barchasi'||c.dataset.k===f)&&c.querySelector('h3').textContent.toLowerCase().includes(qs));
+ const pages=Math.ceil(filtered.length/PER);if(page>=pages)page=Math.max(0,pages-1);
+ const start=page*PER,show=new Set(filtered.slice(start,start+PER));
+ cards.forEach(c=>c.hidden=!show.has(c));
+ $('em').hidden=filtered.length>0;
+ renderPager(filtered.length,pages);
 }
-tabs.forEach(b=>b.onclick=()=>{f=b.dataset.k;apply()});
-$('q').oninput=e=>{qs=e.target.value.trim().toLowerCase();apply()};
+function renderPager(total,pages){
+ if(total<=PER){$('pg').innerHTML='';return}
+ let nums='';for(let i=0;i<pages;i++)nums+=`<button data-p="${i}" class="${i===page?'cur':''}">${i+1}</button>`;
+ $('pg').innerHTML=`<span class="pinfo">${page*PER+1}–${Math.min((page+1)*PER,total)} / ${total}</span><div class="pbtns"><button data-a="-1" ${page===0?'disabled':''}>‹</button>${nums}<button data-a="1" ${page===pages-1?'disabled':''}>›</button></div>`;
+ $('pg').querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{page+=+b.dataset.a;apply()});
+ $('pg').querySelectorAll('button[data-p]').forEach(b=>b.onclick=()=>{page=+b.dataset.p;apply()});
+}
+tabs.forEach(b=>b.onclick=()=>{f=b.dataset.k;page=0;apply()});
+$('q').oninput=e=>{qs=e.target.value.trim().toLowerCase();page=0;apply()};
+apply();
 
 /* Test boshlash dialogi */
 const dlg=$('dlg');

@@ -253,6 +253,13 @@ dialog h2{font-size:18px;margin-bottom:8px}
 .nitem .nt{color:var(--mut);font-size:11.5px;margin-top:4px;display:block}
 .nb .nf{padding:14px 18px;border-top:1px solid var(--line)}
 .nb .nf .btn{width:100%;margin:0}
+/* Pagination */
+.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+.pager .pinfo{font-size:12.5px;color:var(--mut)}
+.pager .pbtns{display:flex;gap:6px}
+.pager button{min-width:34px;height:34px;padding:0 8px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:13px}
+.pager button.cur{background:var(--pri);border-color:var(--pri);color:#fff}
+.pager button:disabled{opacity:.4;cursor:not-allowed}
 /* Ultrakeng ekran: kontentni cheklash */
 header{padding-left:max(24px,calc((100vw - 1280px)/2));padding-right:max(24px,calc((100vw - 1280px)/2))}
 main{max-width:1280px}
@@ -345,7 +352,7 @@ main{max-width:1280px}
     Oxirgi kirishlar
   </div>
 
-  <div class="login-info">
+  <div class="login-info" id="li">
     <div class="login-item current">
       <div class="login-icon">
         <svg viewBox="0 0 24 24">
@@ -448,6 +455,8 @@ main{max-width:1280px}
     </div>
   </div>
 
+  <div class="pager" id="pg"></div>
+
   <div class="login-note">
     <svg viewBox="0 0 24 24">
       <circle cx="12" cy="12" r="9"/>
@@ -547,6 +556,21 @@ $('pw').onclick=()=>{
  if(e0||e1||e2)return;
  ['p0','p1','p2'].forEach(i=>$(i).value='');toast('Parol yangilandi ✓')};
 fill();
+/* Oxirgi kirishlar pagination */
+(()=>{
+ const box=$('li'),pg=$('pg');if(!box||!pg)return;
+ const items=[...box.children],per=3;let p=0;
+ const pages=Math.ceil(items.length/per);
+ function draw(){
+  items.forEach((el,i)=>el.style.display=(i>=p*per&&i<(p+1)*per)?'':'none');
+  if(items.length<=per){pg.innerHTML='';return}
+  let nums='';for(let i=0;i<pages;i++)nums+=`<button data-p="${i}" class="${i===p?'cur':''}">${i+1}</button>`;
+  pg.innerHTML=`<span class="pinfo">${p*per+1}–${Math.min((p+1)*per,items.length)} / ${items.length}</span><div class="pbtns"><button data-a="-1" ${p===0?'disabled':''}>‹</button>${nums}<button data-a="1" ${p===pages-1?'disabled':''}>›</button></div>`;
+  pg.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{p+=+b.dataset.a;draw()});
+  pg.querySelectorAll('button[data-p]').forEach(b=>b.onclick=()=>{p=+b.dataset.p;draw()});
+ }
+ draw();
+})();
 </script>
 </body>
 </html>
