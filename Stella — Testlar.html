@@ -122,7 +122,7 @@ main{max-width:1440px;margin:0 auto;padding:24px;display:grid;gap:20px}
 .logout:hover{color:var(--bad);background:var(--bad-soft)}
 .logout:active{transform:scale(.96)}
 /* dialog */
-dialog{border:1px solid var(--line);border-radius:18px;padding:24px;max-width:420px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog{border:1px solid var(--line);border-radius:18px;padding:24px;max-width:420px;width:calc(100% - 32px);background:var(--card);color:var(--ink);margin:auto}
 dialog::backdrop{background:rgba(10,15,35,.5)}
 dialog h2{font-size:18px;margin-bottom:4px}
 dialog ul{margin:14px 0 4px 18px;color:var(--mut);display:grid;gap:6px}
@@ -270,7 +270,13 @@ main{max-width:1280px}
 
     <section class="card" aria-labelledby="h-nat">
       <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><span id="h-nat">So‘nggi natijalar</span><a href="#">Barchasi</a></div>
-      <div id="res"></div>
+      <div id="res">
+        <div class="res"><div class="t-ic sm" style="background:var(--pri)"><svg viewBox="0 0 24 24" style="stroke:#fff"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg></div><div><b>Mutaxassislik — 1-sinov</b><small>26 Noyabr, 2026</small></div><span class="tag ok">92%</span></div>
+        <div class="res"><div class="t-ic sm" style="background:var(--pri)"><svg viewBox="0 0 24 24" style="stroke:#fff"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg></div><div><b>Pedagogik — 1-sinov</b><small>24 Noyabr, 2026</small></div><span class="tag ">70%</span></div>
+        <div class="res"><div class="t-ic sm" style="background:var(--pri)"><svg viewBox="0 0 24 24" style="stroke:#fff"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg></div><div><b>To‘liq attestatsiya — 1-sinov</b><small>22 Noyabr, 2026</small></div><span class="tag ">78%</span></div>
+        <div class="res"><div class="t-ic sm" style="background:var(--pri)"><svg viewBox="0 0 24 24" style="stroke:#fff"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg></div><div><b>Mutaxassislik — 2-sinov</b><small>20 Noyabr, 2026</small></div><span class="tag ">84%</span></div>
+        <div class="res"><div class="t-ic sm" style="background:var(--pri)"><svg viewBox="0 0 24 24" style="stroke:#fff"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg></div><div><b>Pedagogik — 2-sinov</b><small>18 Noyabr, 2026</small></div><span class="tag warn">—</span></div>
+      </div>
       <button class="btn">Barcha natijalarni ko‘rish</button>
     </section>
   </div>
@@ -310,11 +316,6 @@ document.querySelector('.bell').onclick=openN;$('nx').onclick=closeN;
 ns.onclick=e=>{if(e.target===ns)closeN()};
 $('nr').onclick=()=>{document.querySelectorAll('.nitem').forEach(n=>n.style.opacity='.5');const b=document.querySelector('.bell b');if(b)b.remove();closeN()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeN()});
-/* So‘nggi natijalar */
-const R=[['Mutaxassislik — 1-sinov','26 Noyabr, 2026',92],['Pedagogik — 1-sinov','24 Noyabr, 2026',70],['To‘liq attestatsiya — 1-sinov','22 Noyabr, 2026',78],['Mutaxassislik — 2-sinov','20 Noyabr, 2026',84],['Pedagogik — 2-sinov','18 Noyabr, 2026',null]];
-const cl=s=>s>=85?'ok':s>=70?'':s>=0?'warn':'';
-const ic='<svg viewBox="0 0 24 24" style="stroke:#fff"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg>';
-$('res').innerHTML=R.map(r=>`<div class="res"><div class="t-ic sm" style="background:var(--pri)">${ic}</div><div><b>${r[0]}</b><small>${r[1]}</small></div><span class="tag ${cl(r[2])}">${r[2]!=null?r[2]+'%':'—'}</span></div>`).join('');
 
 /* Filtr va qidiruv (kartalar HTML'da tayyor, faqat ko‘rsatiladi/yashiriladi) */
 let f='Barchasi',qs='',page=0;const PER=6;
@@ -381,6 +382,23 @@ $('d-go').onclick = () => {
   setTimeout(tick,rnd(25,50));
  }
  tick();
+})();
+</script>
+<dialog id="logoutDlg" style="margin:auto;border:1px solid var(--line);border-radius:18px;padding:24px;max-width:420px;width:calc(100% - 32px);background:var(--card);color:var(--ink)">
+  <h2 style="font-size:18px;margin-bottom:8px">Chiqishni tasdiqlaysizmi?</h2>
+  <div class="mut" style="font-size:13px">Hisobdan chiqishga ishonchingiz komilmi?</div>
+  <div style="display:flex;gap:10px;margin-top:18px">
+    <button class="btn" id="logoutNo" style="flex:1">Bekor qilish</button>
+    <button class="btn fill" id="logoutYes" style="flex:1">Chiqish</button>
+  </div>
+</dialog>
+<script>
+(function(){
+  var link=document.querySelector('.logout'),dlg=document.getElementById('logoutDlg');
+  if(!link||!dlg)return;
+  link.addEventListener('click',function(e){e.preventDefault();dlg.showModal()});
+  document.getElementById('logoutNo').onclick=function(){dlg.close()};
+  document.getElementById('logoutYes').onclick=function(){window.location.href=link.getAttribute('href')};
 })();
 </script>
 </body>

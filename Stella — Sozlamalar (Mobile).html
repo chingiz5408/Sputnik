@@ -401,5 +401,22 @@ fill();
  draw();
 })();
 </script>
+<dialog id="logoutDlg" style="margin:auto;border:1px solid var(--line);border-radius:18px;padding:24px;max-width:420px;width:calc(100% - 32px);background:var(--card);color:var(--ink)">
+  <h2 style="font-size:18px;margin-bottom:8px">Chiqishni tasdiqlaysizmi?</h2>
+  <div class="mut" style="font-size:13px">Hisobdan chiqishga ishonchingiz komilmi?</div>
+  <div style="display:flex;gap:10px;margin-top:18px">
+    <button class="btn" id="logoutNo" style="flex:1">Bekor qilish</button>
+    <button class="btn fill" id="logoutYes" style="flex:1">Chiqish</button>
+  </div>
+</dialog>
+<script>
+(function(){
+  var link=document.querySelector('.logout'),dlg=document.getElementById('logoutDlg');
+  if(!link||!dlg)return;
+  link.addEventListener('click',function(e){e.preventDefault();dlg.showModal()});
+  document.getElementById('logoutNo').onclick=function(){dlg.close()};
+  document.getElementById('logoutYes').onclick=function(){window.location.href=link.getAttribute('href')};
+})();
+</script>
 </body>
 </html>

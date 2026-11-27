@@ -318,7 +318,9 @@ main{max-width:1280px}
       <section class="card" aria-label="Kasbiy ma’lumotlar">
         <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM7 11v5c0 1.5 2.2 3 5 3s5-1.500 5-3v-5"/></svg></span>Kasbiy ma’lumotlar</div>
         <div class="grid">
-          <div class="f"><label for="fan">Fan</label><div class="in"><select id="fan"></select></div></div>
+          <div class="f"><label for="fan">Fan</label><div class="in"><select id="fan">
+            <option selected>Matematika</option><option>Fizika</option><option>Kimyo</option><option>Biologiya</option><option>Ona tili va adabiyot</option><option>Ingliz tili</option><option>Rus tili</option><option>Tarix</option><option>Geografiya</option><option>Informatika</option><option>Texnologiya</option><option>Jismoniy tarbiya</option><option>Boshlang‘ich ta’lim</option>
+          </select></div></div>
           <div class="f"><label for="toifa">Hozirgi toifa</label><div class="in"><select id="toifa"><option>Mutaxassis</option><option>2-toifa</option><option>1-toifa</option><option>Oliy toifa</option></select></div></div>
           <div class="f full"><div class="hint" style="margin:0">Testlar va hisobotlar tanlangan fan bo‘yicha chiqadi. Fan o‘zgartirilsa, avvalgi natijalar saqlanib qoladi.</div></div>
         </div>
@@ -336,7 +338,12 @@ main{max-width:1280px}
 
       <section class="card" aria-label="Bildirishnomalar">
         <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></svg></span>Bildirishnomalar va ko‘rinish</div>
-        <div id="sw"></div>
+        <div id="sw">
+          <div class="sw"><div><b>To‘lov eslatmasi</b><small>Muddat tugashidan 1 kun oldin xabar beriladi</small></div><label class="tg"><input type="checkbox" data-k="pay" aria-label="To‘lov eslatmasi"><span></span></label></div>
+          <div class="sw"><div><b>Akkaunt holati</b><small>Akkaunt ochilganda yoki yopilganda xabar beriladi</small></div><label class="tg"><input type="checkbox" data-k="ok" aria-label="Akkaunt holati"><span></span></label></div>
+          <div class="sw"><div><b>Yangi testlar</b><small>Fan bo‘yicha yangi testlar qo‘shilganda</small></div><label class="tg"><input type="checkbox" data-k="tests" aria-label="Yangi testlar"><span></span></label></div>
+          <div class="sw"><div><b>Telegram orqali yuborish</b><small>Xabarlar Telegram botga ham keladi</small></div><label class="tg"><input type="checkbox" data-k="tg" aria-label="Telegram orqali yuborish"><span></span></label></div>
+        </div>
         <div class="sw" style="margin-top:4px"><div><b>Mavzu</b><small>Sayt ranglari</small></div>
           <div class="seg" id="th" role="group" aria-label="Mavzu"><button data-t="light">Yorug‘</button><button data-t="dark">Qorong‘i</button><button data-t="auto">Avto</button></div></div>
       </section>
@@ -501,8 +508,6 @@ document.querySelector('.bell').onclick=openN;$('nx').onclick=closeN;
 ns.onclick=e=>{if(e.target===ns)closeN()};
 $('nr').onclick=()=>{document.querySelectorAll('.nitem').forEach(n=>n.style.opacity='.5');const b=document.querySelector('.bell b');if(b)b.remove();closeN()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeN()});
-const FAN=['Matematika','Fizika','Kimyo','Biologiya','Ona tili va adabiyot','Ingliz tili','Rus tili','Tarix','Geografiya','Informatika','Texnologiya','Jismoniy tarbiya','Boshlang‘ich ta’lim'];
-const SW=[['pay','To‘lov eslatmasi','Muddat tugashidan 1 kun oldin xabar beriladi'],['ok','Akkaunt holati','Akkaunt ochilganda yoki yopilganda xabar beriladi'],['tests','Yangi testlar','Fan bo‘yicha yangi testlar qo‘shilganda'],['tg','Telegram orqali yuborish','Xabarlar Telegram botga ham keladi']];
 const DEF={first:'Asror',last:'To‘xtayev',email:'asror.toxtayev@mail.uz',phone:'901234567',fan:'Matematika',toifa:'2-toifa',theme:'auto',photo:'',n:{pay:true,ok:true,tests:true,tg:false}};
 const K='stella-settings';
 let saved=JSON.parse(JSON.stringify(DEF));
@@ -521,8 +526,6 @@ function fill(){
  $('first').value=S.first;$('last').value=S.last;$('email').value=S.email;$('phone').value=fmtP(S.phone);$('fan').value=S.fan;$('toifa').value=S.toifa;
  document.querySelectorAll('#sw input').forEach(i=>i.checked=S.n[i.dataset.k]);theme(S.theme);paint();
 }
-$('fan').innerHTML=FAN.map(f=>`<option>${f}</option>`).join('');
-$('sw').innerHTML=SW.map(s=>`<div class="sw"><div><b>${s[1]}</b><small>${s[2]}</small></div><label class="tg"><input type="checkbox" data-k="${s[0]}" aria-label="${s[1]}"><span></span></label></div>`).join('');
 const bad=(k,on)=>document.querySelector(`[data-f="${k}"]`).classList.toggle('bad',on);
 ['first','last','email'].forEach(k=>$(k).oninput=e=>{S[k]=e.target.value;bad(k,false);paint()});
 $('phone').oninput=e=>{e.target.value=fmtP(e.target.value);S.phone=e.target.value.replace(/\s/g,'');bad('phone',false);paint()};
@@ -570,6 +573,23 @@ fill();
   pg.querySelectorAll('button[data-p]').forEach(b=>b.onclick=()=>{p=+b.dataset.p;draw()});
  }
  draw();
+})();
+</script>
+<dialog id="logoutDlg" style="margin:auto;border:1px solid var(--line);border-radius:18px;padding:24px;max-width:420px;width:calc(100% - 32px);background:var(--card);color:var(--ink)">
+  <h2 style="font-size:18px;margin-bottom:8px">Chiqishni tasdiqlaysizmi?</h2>
+  <div class="mut" style="font-size:13px">Hisobdan chiqishga ishonchingiz komilmi?</div>
+  <div style="display:flex;gap:10px;margin-top:18px">
+    <button class="btn" id="logoutNo" style="flex:1">Bekor qilish</button>
+    <button class="btn fill" id="logoutYes" style="flex:1">Chiqish</button>
+  </div>
+</dialog>
+<script>
+(function(){
+  var link=document.querySelector('.logout'),dlg=document.getElementById('logoutDlg');
+  if(!link||!dlg)return;
+  link.addEventListener('click',function(e){e.preventDefault();dlg.showModal()});
+  document.getElementById('logoutNo').onclick=function(){dlg.close()};
+  document.getElementById('logoutYes').onclick=function(){window.location.href=link.getAttribute('href')};
 })();
 </script>
 </body>

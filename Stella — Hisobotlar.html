@@ -283,7 +283,12 @@ main{max-width:1280px}
     </div>
   </div>
 
-  <div class="kpis" id="kpis"></div>
+  <div class="kpis" id="kpis">
+    <div class="card k"><div class="l">O‘rtacha sinov balli</div><div class="v">74</div><div class="s">15 ta sinov asosida</div></div>
+    <div class="card k"><div class="l">Eng yuqori ball</div><div class="v">78</div><div class="s">100 balldan</div></div>
+    <div class="card k"><div class="l">Topshirilgan testlar</div><div class="v">10</div><div class="s">0 ta to‘liq sinov</div></div>
+    <div class="card k"><div class="l">1-toifagacha</div><div class="v">2 ball</div><div class="s">Oxirgi natija 78, kerak 80</div></div>
+  </div>
 
   <div class="r2">
     <section class="card kc" aria-label="Ball dinamikasi">
@@ -318,13 +323,34 @@ main{max-width:1280px}
     </section>
     <section class="card" aria-label="Bo'limlar boyicha">
       <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Bo'limlar bo‘yicha tahlil</div>
-      <div id="tp"></div>
+      <div id="tp">
+        <div class="topic">
+          <span>Mutaxassislik</span>
+          <div class="m"><b class="w" style="width:56%"></b></div>
+          <span class="tg"><span class="tag w">56%</span></span>
+        </div>
+        <div class="topic">
+          <span>Pedagogika</span>
+          <div class="m"><b class="w" style="width:16%"></b></div>
+          <span class="tg"><span class="tag w">16%</span></span>
+        </div>
+        <div class="topic">
+          <span>Umumiy</span>
+          <div class="m"><b class="w" style="width:72%"></b></div>
+          <span class="tg"><span class="tag">72%</span></span>
+        </div>
+      </div>
     </section>
   </div>
 
   <section class="card" aria-label="Natijalar tarixi">
     <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>Natijalar tarixi</div>
-    <div class="tabs" id="tabs" role="group" aria-label="Bosqich"></div>
+    <div class="tabs" id="tabs" role="group" aria-label="Bosqich">
+      <button class="tab" data-k="Barchasi" aria-pressed="true">Barchasi</button>
+      <button class="tab" data-k="Mutaxassislik" aria-pressed="false">Mutaxassislik</button>
+      <button class="tab" data-k="Pedagogika" aria-pressed="false">Pedagogika</button>
+      <button class="tab" data-k="To‘liq" aria-pressed="false">To‘liq</button>
+    </div>
     <div class="tw"><table><thead><tr><th>Test</th><th>Bosqich</th><th>Sana</th><th>Natija</th></tr></thead><tbody id="tb"></tbody></table></div>
     <div class="pager" id="pg"></div>
     <div class="empty" id="em" hidden>Tanlangan davrda natija topilmadi.</div>
@@ -491,16 +517,6 @@ const tag=a=>`
     ${a.r*2} / ${a.total*2} ball
   </span>
 `;
-function kpis(){
- const L=A.filter(inP),S=L.filter(a=>a.b),avg=S.length?(S.reduce((s,a)=>s+a.r,0)/S.length).toFixed(1):'—',mx=S.length?Math.max(...S.map(a=>a.r)):'—';
- const f=S.length>1?S[0].r-S[S.length-1].r:null;
- const c=[
-  ['O‘rtacha sinov balli',74, `15 ta sinov asosida`],
-  ['Eng yuqori ball',78,'100 balldan'],
-  ['Topshirilgan testlar',L.length,`${S.length} ta to‘liq sinov`],
-  ['1-toifagacha','2 ball','Oxirgi natija 78, kerak 80']];
- $('kpis').innerHTML=c.map((x,i)=>`<div class="card k"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="s">${i===0&&f!==null?`<span class="${f>=0?'up':'dn'}">${f>=0?'↑':'↓'} ${Math.abs(f)} ball</span> davr boshiga nisbatan`:x[2]}</div></div>`).join('');
-}
 
 /* KPI grafik: 31 kun x 4 o‘lchov (har 6 soatda) = 124 nuqta */
 function rnd(s){return()=>(s=(s*9301+49297)%233280)/233280}
@@ -575,42 +591,8 @@ document.addEventListener('keydown',e=>{
  else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const d=(e.key==='ArrowLeft'?-1:1)*(mc.b-mc.a)*.1;mc.a+=d;mc.b+=d;mc.zoom(.5,1)}
 });
 
-const topics = [
-  ['Mutaxassislik', 56],
-  ['Pedagogika', 16],
-  ['Umumiy', 72]
-];
-
-$('tp').innerHTML = topics.map(([name, pct]) => `
-  <div class="topic">
-    <span>${name}</span>
-    <div class="m">
-      <b class="${pct < 75 ? 'w' : ''}" style="width:${pct}%"></b>
-    </div>
-    <span class="tg">
-      <span class="tag ${pct < 60 ? 'w' : ''}">${pct}%</span>
-    </span>
-  </div>
-`).join(''); // Prevents stray commas in the HTML
-
-const tabs = ['Barchasi', 'Mutaxassislik', 'Pedagogika', 'To‘liq'];
-
-tabs.forEach((k, index) => {
-  const b = document.createElement('button');
-  b.className = index === 0 ? 'tab active' : 'tab'; // Highlight first tab by default
-  b.textContent = k;
-  
-  b.onclick = () => {
-    document.querySelectorAll('#tabs .tab').forEach(btn => btn.classList.remove('active'));
-    b.classList.add('active');
-    kind = k;
-    page = 0;
-    table();
-  };
-  
-  $('tabs').append(b);
-});
 let page=0;const PER=5;
+document.querySelectorAll('#tabs .tab').forEach(b=>b.onclick=()=>{kind=b.dataset.k;page=0;table()});
 function table(){
 
   [...$('tabs').children].forEach(b=>{
@@ -656,8 +638,8 @@ function renderPager(total,pages){
  $('pg').querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{page+=+b.dataset.a;table()});
  $('pg').querySelectorAll('button[data-p]').forEach(b=>b.onclick=()=>{page=+b.dataset.p;table()});
 }
-document.querySelectorAll('#per button').forEach(b=>b.onclick=()=>{days=+b.dataset.d;page=0;document.querySelectorAll('#per button').forEach(x=>x.setAttribute('aria-pressed',x===b));kpis();table()});
-kpis();table();
+document.querySelectorAll('#per button').forEach(b=>b.onclick=()=>{days=+b.dataset.d;page=0;document.querySelectorAll('#per button').forEach(x=>x.setAttribute('aria-pressed',x===b));table()});
+table();
 
 /* Ball ustiga olib borilganda kichik oyna */
 const tip=$('tipPop');
@@ -677,6 +659,23 @@ document.addEventListener('mouseover',e=>{const t=e.target.closest('.tag[data-n]
 document.addEventListener('mouseout',e=>{const t=e.target.closest('.tag[data-n]');if(t&&!t.contains(e.relatedTarget))tip.classList.remove('on')});
 document.addEventListener('click',e=>{const t=e.target.closest('.tag[data-n]');if(t){e.stopPropagation();openTip(t)}else if(!e.target.closest('#tipPop'))tip.classList.remove('on')});
 addEventListener('scroll',()=>tip.classList.remove('on'),{passive:true});
+</script>
+<dialog id="logoutDlg" style="margin:auto;border:1px solid var(--line);border-radius:18px;padding:24px;max-width:420px;width:calc(100% - 32px);background:var(--card);color:var(--ink)">
+  <h2 style="font-size:18px;margin-bottom:8px">Chiqishni tasdiqlaysizmi?</h2>
+  <div class="mut" style="font-size:13px">Hisobdan chiqishga ishonchingiz komilmi?</div>
+  <div style="display:flex;gap:10px;margin-top:18px">
+    <button class="btn" id="logoutNo" style="flex:1">Bekor qilish</button>
+    <button class="btn fill" id="logoutYes" style="flex:1">Chiqish</button>
+  </div>
+</dialog>
+<script>
+(function(){
+  var link=document.querySelector('.logout'),dlg=document.getElementById('logoutDlg');
+  if(!link||!dlg)return;
+  link.addEventListener('click',function(e){e.preventDefault();dlg.showModal()});
+  document.getElementById('logoutNo').onclick=function(){dlg.close()};
+  document.getElementById('logoutYes').onclick=function(){window.location.href=link.getAttribute('href')};
+})();
 </script>
 </body>
 </html>

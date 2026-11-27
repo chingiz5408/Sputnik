@@ -210,13 +210,25 @@ main{max-width:1280px}
 
     <section class="card" aria-label="So‘nggi ishlangan testlar">
       <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>So‘nggi ishlangan testlar<a href="Stella — Testlar.html">Barchasi</a></div>
-      <div id="tl"></div>
+      <div id="tl">
+        <div class="li"><span class="ti" style="background:#2f9e5f"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg></span><div><b>Mutaxassislik — 1-sinov</b><small>26 Noyabr, 2026</small></div><span class="tag">92 ball</span></div>
+        <div class="li"><span class="ti" style="background:#4d6fe0"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/></svg></span><div><b>Pedagogik — 1-sinov</b><small>24 Noyabr, 2026</small></div><span class="tag w">70 ball</span></div>
+        <div class="li"><span class="ti" style="background:#6d8bff"><svg viewBox="0 0 24 24"><path d="M4 18c4-12 8 4 16-12"/></svg></span><div><b>To‘liq attestatsiya — 1-sinov</b><small>22 Noyabr, 2026</small></div><span class="tag w">78 ball</span></div>
+        <div class="li"><span class="ti" style="background:#2f9e5f"><svg viewBox="0 0 24 24"><path d="M6 5h12L11 12l7 7H6"/></svg></span><div><b>Mutaxassislik — 2-sinov</b><small>20 Noyabr, 2026</small></div><span class="tag">84 ball</span></div>
+        <div class="li"><span class="ti" style="background:#9b6df0"><svg viewBox="0 0 24 24"><path d="M6 20V10M12 20V4M18 20v-7"/></svg></span><div><b>Pedagogik — 2-sinov</b><small>18 Noyabr, 2026</small></div><span class="tag w">74 ball</span></div>
+      </div>
       <a href="Stella — Testlar.html" class="btn c">Barcha testlarni ko‘rish</a>
     </section>
 
     <section class="card" aria-label="So‘nggi to‘lovlar">
       <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></span>So‘nggi to‘lovlar<a href="Stella — Balans.html">Barchasi</a></div>
-      <div id="pl"></div>
+      <div id="pl">
+        <div class="li"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><div><b>13 May – 19 May, 2024</b><small>20 May, 2024</small></div><span class="amt">+15 000 so‘m</span></div>
+        <div class="li"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><div><b>6 May – 12 May, 2024</b><small>13 May, 2024</small></div><span class="amt">+15 000 so‘m</span></div>
+        <div class="li"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><div><b>29 Apr – 5 May, 2024</b><small>6 May, 2024</small></div><span class="amt">+15 000 so‘m</span></div>
+        <div class="li"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><div><b>22 Apr – 28 Apr, 2024</b><small>29 Apr, 2024</small></div><span class="amt">+15 000 so‘m</span></div>
+        <div class="li"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><div><b>15 Apr – 21 Apr, 2024</b><small>22 Apr, 2024</small></div><span class="amt">+15 000 so‘m</span></div>
+      </div>
       <a href="Stella — Balans.html" class="btn c">Barcha to‘lovlarni ko‘rish</a>
     </section>
   </div>
@@ -267,13 +279,6 @@ document.querySelector('.bell').onclick=openN;$('nx').onclick=closeN;
 ns.onclick=e=>{if(e.target===ns)closeN()};
 $('nr').onclick=()=>{document.querySelectorAll('.nitem').forEach(n=>n.style.opacity='.5');const b=document.querySelector('.bell b');if(b)b.remove();closeN()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeN()});
-const chk='<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
-/* To‘lovlar */
-$('pl').innerHTML=[['13 May – 19 May, 2024','20 May, 2024'],['6 May – 12 May, 2024','13 May, 2024'],['29 Apr – 5 May, 2024','6 May, 2024'],['22 Apr – 28 Apr, 2024','29 Apr, 2024'],['15 Apr – 21 Apr, 2024','22 Apr, 2024']].map(p=>`<div class="li"><span class="tick">${chk}</span><div><b>${p[0]}</b><small>${p[1]}</small></div><span class="amt">+15 000 so‘m</span></div>`).join('');
-/* Testlar */
-const ic=['<path d="M5 4h14v16H5zM9 9h6M9 13h6"/>','<path d="M12 4l9 16H3z"/>','<path d="M4 18c4-12 8 4 16-12"/>','<path d="M6 5h12L11 12l7 7H6"/>','<path d="M6 20V10M12 20V4M18 20v-7"/>'];
-const cs=['#2f9e5f','#4d6fe0','#6d8bff','#2f9e5f','#9b6df0'];
-$('tl').innerHTML=[['Mutaxassislik — 1-sinov','26 Noyabr, 2026',92],['Pedagogik — 1-sinov','24 Noyabr, 2026',70],['To‘liq attestatsiya — 1-sinov','22 Noyabr, 2026',78],['Mutaxassislik — 2-sinov','20 Noyabr, 2026',84],['Pedagogik — 2-sinov','18 Noyabr, 2026',74]].map((t,i)=>`<div class="li"><span class="ti" style="background:${cs[i]}"><svg viewBox="0 0 24 24">${ic[i]}</svg></span><div><b>${t[0]}</b><small>${t[1]}</small></div><span class="tag ${t[2]<80?'w':''}">${t[2]} ball</span></div>`).join('');
 
 /* KPI grafik: 31 kun x 4 o‘lchov (har 6 soatda) = 124 nuqta */
 function rnd(s){return()=>(s=(s*9301+49297)%233280)/233280}
@@ -366,6 +371,23 @@ function cal(){
 $('pm').onclick=()=>{cmn--;if(cmn<0){cmn=11;cy--}cal()};
 $('nm').onclick=()=>{cmn++;if(cmn>11){cmn=0;cy++}cal()};
 cal();
+</script>
+<dialog id="logoutDlg" style="margin:auto;border:1px solid var(--line);border-radius:18px;padding:24px;max-width:420px;width:calc(100% - 32px);background:var(--card);color:var(--ink)">
+  <h2 style="font-size:18px;margin-bottom:8px">Chiqishni tasdiqlaysizmi?</h2>
+  <div class="mut" style="font-size:13px">Hisobdan chiqishga ishonchingiz komilmi?</div>
+  <div style="display:flex;gap:10px;margin-top:18px">
+    <button class="btn" id="logoutNo" style="flex:1">Bekor qilish</button>
+    <button class="btn fill" id="logoutYes" style="flex:1">Chiqish</button>
+  </div>
+</dialog>
+<script>
+(function(){
+  var link=document.querySelector('.logout'),dlg=document.getElementById('logoutDlg');
+  if(!link||!dlg)return;
+  link.addEventListener('click',function(e){e.preventDefault();dlg.showModal()});
+  document.getElementById('logoutNo').onclick=function(){dlg.close()};
+  document.getElementById('logoutYes').onclick=function(){window.location.href=link.getAttribute('href')};
+})();
 </script>
 </body>
 </html>
