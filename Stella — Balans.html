@@ -111,7 +111,7 @@ main{max-width:1440px;margin:0 auto;padding:24px;display:grid;gap:20px}
   transition:.2s ease;
 }
 .table-hover:hover{
-  background-color:#add8f0;
+  background-color:var(--pri-soft);
 }
 .logout svg{
   width:20px;
@@ -124,8 +124,8 @@ main{max-width:1440px;margin:0 auto;padding:24px;display:grid;gap:20px}
 }
 
 .logout:hover{
-  color:#e53935;
-  background:#fff1f1;
+  color:var(--bad);
+  background:var(--bad-soft);
 }
 
 .logout:active{
@@ -162,6 +162,9 @@ td:last-child,th:last-child{text-align:right}
 .nitem .nt{color:var(--mut);font-size:11.5px;margin-top:4px;display:block}
 .nb .nf{padding:14px 18px;border-top:1px solid var(--line)}
 .nb .nf .btn{width:100%;margin:0}
+/* Ultrakeng ekran: kontentni cheklash */
+header{padding-left:max(24px,calc((100vw - 1280px)/2));padding-right:max(24px,calc((100vw - 1280px)/2))}
+main{max-width:1280px}
 </style>
 </head>
 <body>
