@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#2346e0">
+<script>(function(){try{var t=localStorage.getItem('stella-theme');if(t&&t!=='auto')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+<title>Stella — Kirish</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#f4f6fb;--card:#fff;--ink:#0f1630;--mut:#6b7390;--line:#e8ebf4;
+  --pri:#2346e0;--pri-soft:#eaefff;--ok:#1f9d55;--bad:#d64545;--bad-soft:#fde8e8;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1120;--card:#161b2f;--ink:#eef1fb;--mut:#98a1c2;--line:#262d47;--pri:#6d8bff;--pri-soft:#202a54;--ok:#4cc783;--bad:#f07b7b;--bad-soft:#3d1c1c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1120;--card:#161b2f;--ink:#eef1fb;--mut:#98a1c2;--line:#262d47;--pri:#6d8bff;--pri-soft:#202a54;--ok:#4cc783;--bad:#f07b7b;--bad-soft:#3d1c1c}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:15px;line-height:1.45;padding:calc(24px + env(safe-area-inset-top,0px)) 18px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.wrap{width:100%;max-width:420px;margin:auto;display:flex;flex-direction:column;justify-content:center;flex:1}
+
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:24px;margin-bottom:32px}
+.brand .mark{width:42px;height:42px;border-radius:12px;background:var(--pri);color:#fff;display:grid;place-items:center;font-size:20px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px}
+.head h2{font-size:23px;line-height:1.2;letter-spacing:-.5px;margin-bottom:6px}
+.head p{color:var(--mut);font-size:13px;margin-bottom:20px}
+
+.form{display:grid;gap:15px}
+.field{display:grid;gap:6px}
+.field label{font-size:13px;font-weight:600}
+.control{position:relative}
+.control input{width:100%;height:50px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0 44px 0 44px;outline:0;font-size:16px;transition:border-color .15s,box-shadow .15s}
+.control input::placeholder{color:#a3aac0}
+.control input:focus{border-color:var(--pri);box-shadow:0 0 0 4px var(--pri-soft)}
+.control>svg{position:absolute;left:14px;top:14px;color:var(--mut);pointer-events:none}
+.toggle{position:absolute;right:7px;top:7px;width:36px;height:36px;border:0;border-radius:9px;background:transparent;color:var(--mut);display:grid;place-items:center}
+.toggle:active{background:var(--pri-soft);color:var(--pri)}
+
+.options{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:-2px;flex-wrap:wrap}
+.remember{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px;cursor:pointer}
+.remember input{width:18px;height:18px;accent-color:var(--pri);cursor:pointer}
+.link{border:0;background:none;color:var(--pri);font-weight:600;font-size:13px;text-decoration:none;padding:4px}
+.link:active{text-decoration:underline}
+
+.submit{height:50px;border:1px solid var(--pri);border-radius:12px;background:var(--pri);color:#fff;font-weight:700;font-size:16px;box-shadow:0 8px 20px rgba(35,70,224,.18);transition:transform .15s,filter .15s;margin-top:4px}
+.submit:active{transform:scale(.98);filter:brightness(1.06)}
+
+.divider{display:flex;align-items:center;gap:12px;color:#9aa2ba;font-size:12px;margin:20px 0 16px}
+.divider:before,.divider:after{content:"";height:1px;background:var(--line);flex:1}
+
+.register{text-align:center;color:var(--mut);font-size:13.5px}
+.register a{color:var(--pri);font-weight:700;text-decoration:none}
+.register a:active{text-decoration:underline}
+
+.notice{display:none;margin-top:12px;padding:11px 13px;border-radius:11px;font-size:13px;line-height:1.5}
+.notice.show{display:block}
+.notice.info{background:var(--pri-soft);color:var(--pri)}
+.notice.err{background:var(--bad-soft);color:var(--bad)}
+
+.copy{text-align:center;color:var(--mut);font-size:11.5px;margin-top:22px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span class="mark">★</span>Stella</div>
+
+  <section class="card" aria-labelledby="login-title">
+    <div class="head">
+      <h2 id="login-title">Hisobingizga kiring</h2>
+      <p>Ma’lumotlaringizni kiriting va davom eting.</p>
+    </div>
+
+    <form class="form" id="loginForm">
+      <div class="field">
+        <label for="email">Telefon raqam yoki email</label>
+        <div class="control">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M4 7l8 6 8-6"/></svg>
+          <input id="email" name="email" type="text" autocomplete="username" placeholder="+998 90 123 45 67 yoki email" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">Parol</label>
+        <div class="control">
+          <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Parolingizni kiriting" required>
+          <button class="toggle" type="button" id="togglePassword" aria-label="Parolni ko‘rsatish">
+            <svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.5"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="options">
+        <label class="remember"><input type="checkbox" id="remember"> Meni eslab qol</label>
+        <button type="button" class="link" id="forgot">Parolni unutdingizmi?</button>
+      </div>
+
+      <button class="submit" type="submit">Kirish</button>
+      <div class="notice" id="notice"></div>
+    </form>
+
+    <div class="divider">yoki</div>
+
+    <div class="register">Hisobingiz yo‘qmi? <a href="Stella_Register.html">Ro‘yxatdan o‘tish</a></div>
+  </section>
+
+  <div class="copy">© 2026 Stella. Barcha huquqlar himoyalangan.</div>
+</div>
+
+<script>
+const form=document.getElementById('loginForm');
+const password=document.getElementById('password');
+const toggle=document.getElementById('togglePassword');
+const notice=document.getElementById('notice');
+
+toggle.addEventListener('click',()=>{
+  const visible=password.type==='text';
+  password.type=visible?'password':'text';
+  toggle.setAttribute('aria-label',visible?'Parolni ko‘rsatish':'Parolni yashirish');
+});
+
+function showNotice(msg,type){
+  notice.className='notice show '+(type||'info');
+  notice.textContent=msg;
+}
+
+document.getElementById('forgot').addEventListener('click',()=>{
+  showNotice('Parolni tiklash funksiyasi backend bilan ulangandan so‘ng ishlaydi.','info');
+});
+
+form.addEventListener('submit',(e)=>{
+  e.preventDefault();
+  const email=document.getElementById('email').value.trim();
+  const pass=password.value;
+  if(!email || !pass){showNotice('Telefon/email va parolni kiriting.','err');return;}
+  window.location.href='Stella — Bosh sahifa.html';
+});
+</script>
+</body>
+</html>
