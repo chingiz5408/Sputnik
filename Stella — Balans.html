@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stella — Balans</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0f1630;--mut:#6b7390;--line:#e8ebf4;--pri:#2346e0;--pri-soft:#eaefff;--ok:#1f9d55;--ok-soft:#e3f6ea;--warn:#e08a1e;--warn-soft:#fff1de;--bad:#d64545;--bad-soft:#fde8e8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1120;--card:#161b2f;--ink:#eef1fb;--mut:#98a1c2;--line:#262d47;--pri:#6d8bff;--pri-soft:#202a54;--ok:#4cc783;--ok-soft:#173826;--warn:#f0a94a;--warn-soft:#3a2b14;--bad:#f07b7b;--bad-soft:#3d1c1c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1120;--card:#161b2f;--ink:#eef1fb;--mut:#98a1c2;--line:#262d47;--pri:#6d8bff;--pri-soft:#202a54;--ok:#4cc783;--ok-soft:#173826;--warn:#f0a94a;--warn-soft:#3a2b14;--bad:#f07b7b;--bad-soft:#3d1c1c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.45}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:12px 24px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
+.logo i{width:36px;height:36px;border-radius:10px;background:var(--pri);display:grid;place-items:center;color:#fff;font-style:normal;font-size:18px}
+nav{display:flex;gap:4px;margin:0 auto;overflow-x:auto}
+nav a{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;color:var(--mut);text-decoration:none;font-weight:500;white-space:nowrap}
+nav a.on{background:var(--pri-soft);color:var(--pri);box-shadow:inset 0 0 0 1px var(--line)}
+.bell{position:relative;color:var(--mut);background:none;border:0;padding:4px}
+.bell b{position:absolute;top:-3px;right:-4px;background:var(--pri);color:#fff;border-radius:50%;width:16px;height:16px;font-size:10px;display:grid;place-items:center}
+.ava{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#2a3560,#4b5aa8);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+main{max-width:1440px;margin:0 auto;padding:24px;display:grid;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-weight:600}
+.head .ic{width:34px;height:34px;border-radius:9px;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center}
+.mut{color:var(--mut)}
+.title{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.title h1{font-size:26px;font-weight:800;letter-spacing:-.3px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;align-items:center}
+.seg span{font-size:12px;color:var(--mut);padding:0 10px}
+.seg button{border:0;background:none;padding:7px 14px;border-radius:9px;color:var(--mut);font-weight:500;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--pri);color:#fff}
+.cols{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:start}
+.col{display:grid;gap:20px}
+/* holat */
+.st{display:flex;gap:18px;align-items:center}
+.disc{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;text-align:center;flex:none;font-size:12px;line-height:1.15}
+.disc b{display:block;font-size:30px;font-weight:800}
+.disc svg{width:34px;height:34px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-weight:600;font-size:13px}
+.badge i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.s-ok{--c:var(--ok);--cs:var(--ok-soft)}.s-bad{--c:var(--bad);--cs:var(--bad-soft)}.s-wait{--c:var(--warn);--cs:var(--warn-soft)}
+.disc{background:var(--cs);color:var(--c)}
+.badge{background:var(--cs);color:var(--c)}
+.st p{margin-top:8px;color:var(--mut);font-size:13px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);color:var(--mut)}
+.row b{color:var(--ink);font-weight:500;text-align:right}
+/* qadamlar */
+.step{display:flex;gap:14px;padding:12px 0;position:relative}
+.step+.step:before{content:"";position:absolute;left:15px;top:-14px;height:26px;width:2px;background:var(--line)}
+.dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--card);flex:none;position:relative}
+.step.done .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.step.now .dot{border-color:var(--pri);color:var(--pri);box-shadow:0 0 0 4px var(--pri-soft)}
+.step b{font-weight:600;display:block}
+.step small{color:var(--mut);font-size:12.5px}
+/* karta */
+.stage{perspective:900px;display:grid;place-items:center;padding:6px 0 4px}
+.ucard{width:100%;max-width:420px;aspect-ratio:1.586;border-radius:20px;position:relative;overflow:hidden;background:linear-gradient(135deg,#071b46,#2346e0);box-shadow:0 18px 40px -14px rgba(20,35,110,.6),inset 0 0 0 1px rgba(255,255,255,.08);transition:transform .3s;container-type:inline-size}
+.ucard:hover{transform:rotateX(4deg) rotateY(-5deg)}
+.ucard-img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.ucard-overlay{position:absolute;inset:0;z-index:2;pointer-events:none}
+.u-num{position:absolute;left:9.8%;top:50.2%;width:78%;font-size:7.05cqw;font-weight:600;letter-spacing:.055em;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3);font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+.u-name{position:absolute;left:9.8%;bottom:13.8%;max-width:57%;font-size:4.05cqw;font-weight:500;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.edit{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.edit summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--pri)}
+.fld{margin-top:12px}
+.fld label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:4px}
+.fld input{width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.edit p{font-size:12px;margin-top:10px}
+.fld.bank-field{display:none}
+.pay{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--pri-soft)}
+.pay .big{font-size:24px;font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--pri);font-weight:600;font-size:13px;text-decoration:none;transition:background .15s}
+.btn:hover{background:var(--pri-soft)}
+.btn.fill{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.fill:hover{filter:brightness(1.08);background:var(--pri)}
+.btn.w{width:100%}
+.tpl{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:13px;margin:12px 0;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.tpl div{line-height:1.7}
+.ct{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.ct .ic{width:36px;height:36px;border-radius:10px;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center}
+.ct b{display:block;font-weight:600}
+.ct small{color:var(--mut);font-size:12.5px}
+.ct>svg:last-child{margin-left:auto;color:var(--mut)}
+.tw{overflow-x:auto}
+.logout{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  color:var(--mut);
+  background:none;
+  border:0;
+  padding:6px 8px;
+  border-radius:8px;
+  text-decoration:none;
+  font-family:inherit;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.2s ease;
+}
+.table-hover:hover{
+  background-color:#add8f0;
+}
+.logout svg{
+  width:20px;
+  height:20px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.logout:hover{
+  color:#e53935;
+  background:#fff1f1;
+}
+
+.logout:active{
+  transform:scale(.96);
+}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th{text-align:left;font-weight:500;color:var(--mut);font-size:12.5px;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);font-size:13.5px}
+tr:last-child td{border-bottom:0}
+td:last-child,th:last-child{text-align:right}
+.tag{font-size:12.5px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--ok-soft);color:var(--ok);display:inline-block}
+.tag.w{background:var(--warn-soft);color:var(--warn)}
+.note{display:flex;gap:10px;align-items:center;color:var(--mut);font-size:13px;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+@media(max-width:1000px){.cols{grid-template-columns:1fr}}
+@media(max-width:700px){header{padding:10px 14px}nav a span{display:none}main{padding:14px}.st{flex-direction:column;align-items:flex-start}.seg span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.ucard:hover{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><i>★</i>Stella</div>
+  <nav aria-label="Asosiy menyu">
+    <a href="Stella — Bosh sahifa.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Bosh sahifa</span></a>
+    <a href="Stella — Testlar.html"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Testlar</span></a>
+    <a href="Stella — Hisobotlar.html"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15l3-4 3 3 4-6"/></svg><span>Hisobotlar</span></a>
+    <a href="Stella — Balans.html" class="on" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg><span>Balans</span></a>
+    <a href="Stella — Sozlamalar.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Sozlamalar</span></a>
+  </nav>
+  <a href="Stella_Login.html" class="logout" type="button" aria-label="Tizimdan chiqish">
+  <svg viewBox="0 0 24 24">
+    <path d="M10 17l5-5-5-5"/>
+    <path d="M15 12H3"/>
+    <path d="M13 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/>
+  </svg>
+  <span>Chiqish</span>
+</a>
+  <button class="bell" aria-label="Bildirishnomalar: 3 ta"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></svg><b>3</b></button>
+  <div class="ava" aria-label="Asror To‘xtayev">AT</div>
+</header>
+
+<main>
+  <div class="title">
+    <div><h1>Balans</h1><div class="mut" style="margin-top:4px">Haftalik to‘lov va akkaunt holati</div></div>
+    <div class="seg" id="demo" role="group" aria-label="Holat namunasi"><span>Namuna:</span>
+      <button data-s="ok" aria-pressed="true">Ochiq</button><button data-s="wait" aria-pressed="false">Tekshirilmoqda</button><button data-s="bad" aria-pressed="false">Yopiq</button></div>
+  </div>
+
+  <div class="cols">
+    <div class="col">
+      <section class="card" aria-label="Akkaunt holati">
+        <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>Akkaunt holati</div>
+        <div class="st" id="st"></div>
+        <div id="rows" style="margin-top:16px"></div>
+      </section>
+
+      <section class="card" aria-label="To‘lov kartasi">
+        <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></span>To‘lov uchun karta raqami</div>
+        <div class="stage">
+          <div class="ucard" id="uc" role="img">
+            <img class="ucard-img" src="a_clean_high_resolution_graphic_of_the_same_bank.png" alt="Bank kartasi" onerror="this.style.display='none'">
+            <div class="ucard-overlay">
+              <div class="u-num" id="c-num"></div>
+              <div class="u-name" id="c-name"></div>
+            </div>
+          </div>
+        </div>
+        <div class="pay"><div><div class="mut" style="font-size:12.5px">Haftalik to‘lov miqdori</div><div class="big">15 000 so‘m</div></div>
+          <button class="btn fill" id="cpn" data-copy="">Raqamni nusxalash</button></div>
+
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card" aria-label="To‘lov tartibi">
+        <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span>Akkauntni ochish tartibi</div>
+        <div id="steps"></div>
+      </section>
+
+      <section class="card" aria-label="Telegram bot va aloqa">
+        <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg></span>Chekni Telegram botga yuboring</div>
+        <div class="mut" style="font-size:13px">Chek rasmi bilan birga quyidagi ma’lumotlarni yozing:</div>
+        <div class="tpl"><div><b>ID:</b> 482915<br><b>Ism familiya:</b> Asror To‘xtayev</div><button class="btn" data-copy="ID: 482915&#10;Ism familiya: Asror To‘xtayev">Nusxalash</button></div>
+        <a class="btn fill w" href="https://t.me/stella_tests_bot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg>@stella_tests_bot ni ochish</a>
+        <div style="margin-top:16px;font-weight:600">Aloqa</div>
+        <a class="ct" href="https://t.me/stella_admin" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><div><b>Admin (Telegram)</b><small>@stella_admin</small></div><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+        <a class="ct" href="tel:+998901234567"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><b>Telefon</b><small>+998 90 123 45 67</small></div><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+        <div class="ct"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Ish vaqti</b><small>Har kuni, 09:00 – 21:00</small></div></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="card" aria-label="To‘lovlar tarixi">
+    <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></span>To‘lovlar tarixi</div>
+    <div class="tw"><table><thead><tr><th>Haftalik davr</th><th>To‘lov sanasi</th><th>Miqdor</th><th>Holat</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </section>
+
+  <div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>Akkaunt to‘lovdan keyin admin chekni tasdiqlaganda ochiladi. Haftalik muddat tugagach akkaunt yopiladi. Test ishlash sonidan qat’i nazar, to‘lov miqdori o‘zgarmaydi.</div>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const ic={ok:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>',bad:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',wait:'<svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg>'};
+const S={
+ ok:{c:'s-ok',b:'Akkaunt ochiq',t:'To‘lov tasdiqlangan. Testlardan erkin foydalanishingiz mumkin.',d:'<b>3</b>kun qoldi',n:4,
+  r:[['Akkaunt ID','482915'],['Joriy haftalik davr','20 May – 26 May'],['Keyingi to‘lov sanasi','27 May, 2024']]},
+ wait:{c:'s-wait',b:'Admin tekshirmoqda',t:'Chek qabul qilindi. Admin tasdiqlagach akkaunt avtomatik ochiladi.',d:ic.wait,n:3,
+  r:[['Akkaunt ID','482915'],['Chek yuborilgan','27 May, 2024'],['Yangi davr','27 May – 2 Iyun']]},
+ bad:{c:'s-bad',b:'Akkaunt yopiq',t:'To‘lov muddati tugadi. Akkauntni ochish uchun 15 000 so‘m to‘lang va chekni botga yuboring.',d:ic.bad,n:0,
+  r:[['Akkaunt ID','482915'],['Oxirgi davr','20 May – 26 May'],['To‘lov muddati','27 May, 2024 (o‘tgan)']]}
+};
+const STEPS=[['Kartaga 15 000 so‘m o‘tkazing','O‘ngdagi karta raqamiga haftalik to‘lovni yuboring.'],['Chekni saqlang','To‘lov ilovasidan chek rasmini (skrinshot) oling.'],['Botga yuboring','Chek bilan birga akkaunt ID va ism familiyangizni yozing.'],['Admin tasdiqlaydi','Tasdiqlangach akkaunt ochiladi va 7 kun amal qiladi.']];
+const H=[['13 May – 19 May, 2024','20 May, 2024'],['6 May – 12 May, 2024','13 May, 2024'],['29 Apr – 5 May, 2024','6 May, 2024'],['22 Apr – 28 Apr, 2024','29 Apr, 2024'],['15 Apr – 21 Apr, 2024','22 Apr, 2024']];
+function show(k){
+ const s=S[k];
+ document.querySelectorAll('#demo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));
+ $('st').className='st '+s.c;
+ $('st').innerHTML=`<div class="disc">${s.d.startsWith('<svg')?s.d:`<div>${s.d}</div>`}</div><div><span class="badge"><i></i>${s.b}</span><p>${s.t}</p></div>`;
+ $('rows').innerHTML=s.r.map(r=>`<div class="row">${r[0]}<b>${r[1]}</b></div>`).join('');
+ $('steps').innerHTML=STEPS.map((x,i)=>`<div class="step ${i<s.n?'done':i===s.n?'now':''}"><span class="dot">${i<s.n?'✓':i+1}</span><div><b>${x[0]}</b><small>${x[1]}</small></div></div>`).join('');
+ let rows=H.map(h=>`<tr class="table-hover"><td>${h[0]}</td><td class="mut">${h[1]}</td><td>15 000 so‘m</td><td><span class="tag">Tasdiqlangan</span></td></tr>`).join('');
+ if(k==='wait')rows=`<tr><td>27 May – 2 Iyun, 2024</td><td class="mut">27 May, 2024</td><td>15 000 so‘m</td><td><span class="tag w">Kutilmoqda</span></td></tr>`+rows;
+ $('tb').innerHTML=rows;
+}
+document.querySelectorAll('#demo button').forEach(b=>b.onclick=()=>show(b.dataset.s));
+async function cp(txt){try{await navigator.clipboard.writeText(txt)}catch(e){const t=document.createElement('textarea');t.value=txt;document.body.append(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}}
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
+ const o=b.textContent;await cp(b.dataset.copy);b.textContent='Nusxalandi ✓';setTimeout(()=>b.textContent=o,1600)});
+/* Karta ma’lumotlari (o‘zgaradigan) */
+const CK='stella-card';
+let C={num:'8600123456789012',name:'Sardor Aliyev',bank:'National Bank of Uzbekistan'};
+try{const s=JSON.parse(localStorage.getItem(CK)||'null');if(s&&s.num)C=s}catch(e){}
+const fmt=d=>(d.replace(/\D/g,'').slice(0,16).match(/.{1,4}/g)||[]).join(' ');
+function card(){
+ const n=fmt(C.num);
+ $('c-num').textContent=n||'0000 0000 0000 0000';
+ $('c-name').textContent=C.name||'CARDHOLDER NAME';
+ $('cpn').dataset.copy=n.replace(/\s/g,'');
+ $('uc').setAttribute('aria-label','Karta: '+n+', egasi '+C.name);
+ try{localStorage.setItem(CK,JSON.stringify(C))}catch(e){}
+}
+card();
+show('ok');
+</script>
+</body>
+</html>

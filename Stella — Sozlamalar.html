@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stella — Sozlamalar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0f1630;--mut:#6b7390;--line:#e8ebf4;--pri:#2346e0;--pri-soft:#eaefff;--ok:#1f9d55;--ok-soft:#e3f6ea;--warn:#e08a1e;--warn-soft:#fff1de;--bad:#d64545;--bad-soft:#fde8e8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1120;--card:#161b2f;--ink:#eef1fb;--mut:#98a1c2;--line:#262d47;--pri:#6d8bff;--pri-soft:#202a54;--ok:#4cc783;--ok-soft:#173826;--warn:#f0a94a;--warn-soft:#3a2b14;--bad:#f07b7b;--bad-soft:#3d1c1c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1120;--card:#161b2f;--ink:#eef1fb;--mut:#98a1c2;--line:#262d47;--pri:#6d8bff;--pri-soft:#202a54;--ok:#4cc783;--ok-soft:#173826;--warn:#f0a94a;--warn-soft:#3a2b14;--bad:#f07b7b;--bad-soft:#3d1c1c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.45}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:12px 24px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
+.logo i{width:36px;height:36px;border-radius:10px;background:var(--pri);display:grid;place-items:center;color:#fff;font-style:normal;font-size:18px}
+nav{display:flex;gap:4px;margin:0 auto;overflow-x:auto}
+nav a{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;color:var(--mut);text-decoration:none;font-weight:500;white-space:nowrap}
+nav a.on{background:var(--pri-soft);color:var(--pri);box-shadow:inset 0 0 0 1px var(--line)}
+.bell{position:relative;color:var(--mut);background:none;border:0;padding:4px}
+.bell b{position:absolute;top:-3px;right:-4px;background:var(--pri);color:#fff;border-radius:50%;width:16px;height:16px;font-size:10px;display:grid;place-items:center}
+.ava{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#2a3560,#4b5aa8);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;overflow:hidden}
+.ava img,.photo img{width:100%;height:100%;object-fit:cover}
+main{max-width:1200px;margin:0 auto;padding:24px 24px 110px;display:grid;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:16px;font-weight:600}
+.head .ic{width:34px;height:34px;border-radius:9px;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center}
+.mut{color:var(--mut)}
+.title h1{font-size:26px;font-weight:800;letter-spacing:-.3px}
+.cols{display:grid;grid-template-columns:310px 1fr;gap:20px;align-items:start}
+.col{display:grid;gap:20px}
+.side{text-align:center;position:sticky;top:90px}
+.photo{width:128px;height:128px;border-radius:50%;margin:0 auto 14px;background:linear-gradient(135deg,#1c2548,#4b5aa8);color:#fff;display:grid;place-items:center;font-size:40px;font-weight:700;overflow:hidden;box-shadow:0 0 0 4px var(--pri-soft)}
+.side h2{font-size:19px;font-weight:700}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 16px}
+.chip{display:inline-block;padding:3px 12px;border-radius:7px;background:var(--pri-soft);color:var(--pri);border:1px solid var(--line);font-size:12.5px;font-weight:500}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.btns{display:grid;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--pri);font-weight:600;font-size:13px;transition:background .15s}
+.btn:hover{background:var(--pri-soft)}
+.btn.fill{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.fill:hover{filter:brightness(1.08);background:var(--pri)}
+.btn.gh{color:var(--mut)}
+.hint{font-size:12px;color:var(--mut);margin-top:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:5px;font-weight:500}
+.f.full{grid-column:1/-1}
+.in{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;gap:8px;transition:border-color .15s,box-shadow .15s}
+.in:focus-within{border-color:var(--pri);box-shadow:0 0 0 3px var(--pri-soft)}
+.in input,.in select{border:0;background:none;outline:0;width:100%;min-width:0}
+.in select option{background:var(--card);color:var(--ink)}
+.in.ro{background:var(--bg);color:var(--mut)}
+.in svg{color:var(--mut);width:16px;height:16px}
+.f.bad .in{border-color:var(--bad)}
+.err{display:none;color:var(--bad);font-size:12px;margin-top:4px}
+.f.bad .err{display:block}
+.pre{color:var(--mut);white-space:nowrap}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.sw:first-of-type{border-top:0;padding-top:0}
+.sw b{font-weight:600;display:block}
+.sw small{color:var(--mut);font-size:12.5px}
+.tg{position:relative;width:44px;height:26px;flex:none}
+.tg input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}
+.tg span{position:absolute;inset:0;border-radius:13px;background:var(--line);transition:background .2s;pointer-events:none}
+.tg span:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.tg input:checked+span{background:var(--pri)}
+.tg input:checked+span:after{transform:translateX(18px)}
+.tg input:focus-visible+span{outline:2px solid var(--pri);outline-offset:2px}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;padding:7px 16px;border-radius:9px;color:var(--mut);font-weight:500;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--pri);color:#fff}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 24px calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:6;transform:translateY(110%);transition:transform .25s}
+.bar.on{transform:none}
+.logout{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  color:var(--mut);
+  background:none;
+  border:0;
+  padding:6px 8px;
+  border-radius:8px;
+  text-decoration:none;
+  font-family:inherit;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.2s ease;
+}
+
+.logout svg{
+  width:20px;
+  height:20px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.logout:hover{
+  color:#e53935;
+  background:#fff1f1;
+}
+
+.logout:active{
+  transform:scale(.96);
+}
+
+.login-info{
+  display:grid;
+  gap:10px;
+}
+
+.login-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--card);
+}
+
+.login-item.current{
+  background:var(--pri-soft);
+  border-color:var(--pri);
+}
+
+.login-icon{
+  width:38px;
+  height:38px;
+  border-radius:10px;
+  background:var(--bg);
+  color:var(--pri);
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+
+.login-icon svg{
+  width:19px;
+  height:19px;
+}
+
+.login-main{
+  min-width:0;
+  flex:1;
+}
+
+.login-top{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.login-top b{
+  font-size:13px;
+  font-weight:600;
+}
+
+.current-badge{
+  padding:3px 8px;
+  border-radius:6px;
+  background:var(--ok-soft);
+  color:var(--ok);
+  font-size:10.5px;
+  font-weight:600;
+}
+
+.login-meta{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-top:4px;
+  color:var(--mut);
+  font-size:11.5px;
+}
+
+.login-note{
+  display:flex;
+  align-items:flex-start;
+  gap:7px;
+  margin-top:13px;
+  padding-top:13px;
+  border-top:1px solid var(--line);
+  color:var(--mut);
+  font-size:11.5px;
+}
+
+.login-note svg{
+  width:15px;
+  height:15px;
+  margin-top:1px;
+  flex:none;
+}
+
+.login-item:hover{
+  background-color:#add8f0;
+};
+
+
+@media(max-width:600px){
+  .login-item{
+    align-items:flex-start;
+  }
+
+  .login-meta{
+    display:grid;
+    gap:2px;
+  }
+}
+.bar div{max-width:1200px;width:100%;display:flex;align-items:center;gap:10px}
+.bar span{margin-right:auto;color:var(--mut);font-size:13px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-weight:600;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+dialog{border:1px solid var(--line);border-radius:18px;padding:24px;max-width:420px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(10,15,35,.5)}
+dialog h2{font-size:18px;margin-bottom:8px}
+.acts{display:flex;gap:10px;margin-top:18px}.acts .btn{flex:1}
+@media(max-width:900px){.cols{grid-template-columns:1fr}.side{position:static}}
+@media(max-width:700px){header{padding:10px 14px}nav a span{display:none}main{padding:14px 14px 110px}.grid{grid-template-columns:1fr}.bar{padding-left:14px;padding-right:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><i>★</i>Stella</div>
+  <nav aria-label="Asosiy menyu">
+    <a href="Stella — Bosh sahifa.html" ><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Bosh sahifa</span></a>
+    <a href="Stella — Testlar.html"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Testlar</span></a>
+    <a href="Stella — Hisobotlar.html"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15l3-4 3 3 4-6"/></svg><span>Hisobotlar</span></a>
+    <a href="Stella — Balans.html"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg><span>Balans</span></a>
+    <a href="Stella — Sozlamalar.html" class="on" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Sozlamalar</span></a>
+  </nav>
+  <a href="Stella_Login.html" class="logout" type="button" aria-label="Tizimdan chiqish">
+    <svg viewBox="0 0 24 24">
+      <path d="M10 17l5-5-5-5"/>
+      <path d="M15 12H3"/>
+      <path d="M13 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/>
+    </svg>
+    <span>Chiqish</span>
+  </a>
+  <button class="bell" aria-label="Bildirishnomalar: 3 ta"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></svg><b>3</b></button>
+  <div class="ava" id="hav" aria-label="Profil"></div>
+</header>
+
+<main>
+  <div class="title"><h1>Sozlamalar</h1><div class="mut" style="margin-top:4px">Shaxsiy ma’lumotlar, fan va akkaunt sozlamalari</div></div>
+
+  <div class="cols">
+    <aside class="card side" aria-label="Profil rasmi">
+      
+      <img class="photo" id="ph" src="profile_pic.avif"> 
+      <h2 id="sn"></h2>
+      <div class="chips"><span class="chip" id="sf"></span><span class="chip" id="st"></span><span class="chip ok">ID: 482915</span></div>
+      <div class="btns">
+        <button class="btn fill" id="up"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>Rasm yuklash</button>
+        <button class="btn gh" id="rm">Rasmni o‘chirish</button>
+      </div>
+      <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+      <div class="hint" id="ph-h">JPG, PNG yoki WEBP, 2 MB gacha.</div>
+    </aside>
+
+    <div class="col">
+      <section class="card" aria-label="Shaxsiy ma’lumotlar">
+        <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>Shaxsiy ma’lumotlar</div>
+        <div class="grid">
+          <div class="f" data-f="first"><label for="first">Ism</label><div class="in"><input id="first" autocomplete="given-name" maxlength="30"></div><div class="err">Ismni kiriting</div></div>
+          <div class="f" data-f="last"><label for="last">Familiya</label><div class="in"><input id="last" autocomplete="family-name" maxlength="30"></div><div class="err">Familiyani kiriting</div></div>
+          <div class="f" data-f="email"><label for="email">Email</label><div class="in"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><input id="email" type="email" autocomplete="email" maxlength="60"></div><div class="err">To‘g‘ri email kiriting (masalan, ism@mail.uz)</div></div>
+          <div class="f" data-f="phone"><label for="phone">Telefon raqam</label><div class="in"><span class="pre">+998</span><input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="12" placeholder="90 123 45 67"></div><div class="err">9 ta raqam kiriting</div></div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Kasbiy ma’lumotlar">
+        <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM7 11v5c0 1.5 2.2 3 5 3s5-1.500 5-3v-5"/></svg></span>Kasbiy ma’lumotlar</div>
+        <div class="grid">
+          <div class="f"><label for="fan">Fan</label><div class="in"><select id="fan"></select></div></div>
+          <div class="f"><label for="toifa">Hozirgi toifa</label><div class="in"><select id="toifa"><option>Mutaxassis</option><option>2-toifa</option><option>1-toifa</option><option>Oliy toifa</option></select></div></div>
+          <div class="f full"><div class="hint" style="margin:0">Testlar va hisobotlar tanlangan fan bo‘yicha chiqadi. Fan o‘zgartirilsa, avvalgi natijalar saqlanib qoladi.</div></div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Xavfsizlik">
+        <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Parolni o‘zgartirish</div>
+        <div class="grid">
+          <div class="f full" data-f="p0"><label for="p0">Joriy parol</label><div class="in"><input id="p0" type="password" autocomplete="current-password"></div><div class="err">Joriy parolni kiriting</div></div>
+          <div class="f" data-f="p1"><label for="p1">Yangi parol</label><div class="in"><input id="p1" type="password" autocomplete="new-password"></div><div class="err">Kamida 8 ta belgi bo‘lsin</div></div>
+          <div class="f" data-f="p2"><label for="p2">Parolni tasdiqlang</label><div class="in"><input id="p2" type="password" autocomplete="new-password"></div><div class="err">Parollar mos kelmadi</div></div>
+        </div>
+        <button class="btn" id="pw" style="margin-top:16px">Parolni yangilash</button>
+      </section>
+
+      <section class="card" aria-label="Bildirishnomalar">
+        <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></svg></span>Bildirishnomalar va ko‘rinish</div>
+        <div id="sw"></div>
+        <div class="sw" style="margin-top:4px"><div><b>Mavzu</b><small>Sayt ranglari</small></div>
+          <div class="seg" id="th" role="group" aria-label="Mavzu"><button data-t="light">Yorug‘</button><button data-t="dark">Qorong‘i</button><button data-t="auto">Avto</button></div></div>
+      </section>
+
+      <section class="card" aria-label="Oxirgi kirishlar">
+  <div class="head">
+    <span class="ic">
+      <svg viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="13" rx="2"/>
+        <path d="M8 21h8M12 17v4"/>
+      </svg>
+    </span>
+    Oxirgi kirishlar
+  </div>
+
+  <div class="login-info">
+    <div class="login-item current">
+      <div class="login-icon">
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="13" rx="2"/>
+          <path d="M8 21h8M12 17v4"/>
+        </svg>
+      </div>
+
+      <div class="login-main">
+        <div class="login-top">
+          <b>Windows · Chrome</b>
+          <span class="current-badge">Hozirgi qurilma</span>
+        </div>
+
+        <div class="login-meta">
+          <span>IP: 192.168.1.24</span>
+          <span>27-noyabr 2026, 14:21</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-item">
+      <div class="login-icon">
+        <svg viewBox="0 0 24 24">
+          <rect x="6" y="2" width="12" height="20" rx="2"/>
+          <path d="M10 18h4"/>
+        </svg>
+      </div>
+
+      <div class="login-main">
+        <div class="login-top">
+          <b>Android · Chrome</b>
+        </div>
+
+        <div class="login-meta">
+          <span>IP: 185.213.45.89</span>
+          <span>26-noyabr 2026, 21:43</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-item">
+      <div class="login-icon">
+        <svg viewBox="0 0 24 24">
+          <rect x="6" y="2" width="12" height="20" rx="2"/>
+          <path d="M10 18h4"/>
+        </svg>
+      </div>
+
+      <div class="login-main">
+        <div class="login-top">
+          <b>iPhone · Safari</b>
+        </div>
+
+        <div class="login-meta">
+          <span>IP: 84.54.23.90</span>
+          <span>24-noyabr 2026, 09:12</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-item">
+      <div class="login-icon">
+        <svg viewBox="0 0 24 24">
+          <rect x="6" y="2" width="12" height="20" rx="2"/>
+          <path d="M10 18h4"/>
+        </svg>
+      </div>
+
+      <div class="login-main">
+        <div class="login-top">
+          <b>Android · Chrome</b>
+        </div>
+
+        <div class="login-meta">
+          <span>IP: 185.213.45.89</span>
+          <span>26-noyabr 2026, 21:43</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-item">
+      <div class="login-icon">
+        <svg viewBox="0 0 24 24">
+          <rect x="6" y="2" width="12" height="20" rx="2"/>
+          <path d="M10 18h4"/>
+        </svg>
+      </div>
+
+      <div class="login-main">
+        <div class="login-top">
+          <b>Macbook · Safari</b>
+        </div>
+
+        <div class="login-meta">
+          <span>IP: 84.54.23.90</span>
+          <span>24-noyabr 2026, 09:12</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="login-note">
+    <svg viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 10v6M12 7h.01"/>
+    </svg>
+    Akkauntingizga kirilgan qurilmalarni shu yerdan kuzatishingiz mumkin.
+  </div>
+</section>
+
+
+    </div>
+  </div>
+</main>
+
+<div class="bar" id="bar" role="region" aria-label="Saqlash paneli"><div><span>Saqlanmagan o‘zgarishlar bor</span><button class="btn" id="cn">Bekor qilish</button><button class="btn fill" id="sv">Saqlash</button></div></div>
+<div class="toast" id="ts" role="status" aria-live="polite"></div>
+<dialog id="dg"><h2>Fanni o‘zgartirasizmi?</h2><div class="mut" id="dt"></div><div class="acts"><button class="btn" id="dn">Yo‘q</button><button class="btn fill" id="dy">Ha, o‘zgartirish</button></div></dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const FAN=['Matematika','Fizika','Kimyo','Biologiya','Ona tili va adabiyot','Ingliz tili','Rus tili','Tarix','Geografiya','Informatika','Texnologiya','Jismoniy tarbiya','Boshlang‘ich ta’lim'];
+const SW=[['pay','To‘lov eslatmasi','Muddat tugashidan 1 kun oldin xabar beriladi'],['ok','Akkaunt holati','Akkaunt ochilganda yoki yopilganda xabar beriladi'],['tests','Yangi testlar','Fan bo‘yicha yangi testlar qo‘shilganda'],['tg','Telegram orqali yuborish','Xabarlar Telegram botga ham keladi']];
+const DEF={first:'Asror',last:'To‘xtayev',email:'asror.toxtayev@mail.uz',phone:'901234567',fan:'Matematika',toifa:'2-toifa',theme:'auto',photo:'',n:{pay:true,ok:true,tests:true,tg:false}};
+const K='stella-settings';
+let saved=JSON.parse(JSON.stringify(DEF));
+try{const s=JSON.parse(localStorage.getItem(K)||'null');if(s&&s.first)saved=Object.assign({},DEF,s)}catch(e){}
+let S=JSON.parse(JSON.stringify(saved));
+const fmtP=d=>{d=d.replace(/\D/g,'').slice(0,9);return[d.slice(0,2),d.slice(2,5),d.slice(5,7),d.slice(7,9)].filter(Boolean).join(' ')};
+const ini=()=>((S.first[0]||'')+(S.last[0]||'')).toUpperCase()||'?';
+const av=(el)=>{el.innerHTML=S.photo?`<img src="${S.photo}" alt="Profil rasmi">`:ini()};
+function theme(t){const r=document.documentElement;t==='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',t);document.querySelectorAll('#th button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))}
+function paint(){
+ av($('ph'));av($('hav'));
+ $('sn').textContent=(S.first+' '+S.last).trim()||'Ism familiya';$('sf').textContent=S.fan;$('st').textContent=S.toifa;
+ const d=JSON.stringify(S)!==JSON.stringify(saved);$('bar').classList.toggle('on',d);
+}
+function fill(){
+ $('first').value=S.first;$('last').value=S.last;$('email').value=S.email;$('phone').value=fmtP(S.phone);$('fan').value=S.fan;$('toifa').value=S.toifa;
+ document.querySelectorAll('#sw input').forEach(i=>i.checked=S.n[i.dataset.k]);theme(S.theme);paint();
+}
+$('fan').innerHTML=FAN.map(f=>`<option>${f}</option>`).join('');
+$('sw').innerHTML=SW.map(s=>`<div class="sw"><div><b>${s[1]}</b><small>${s[2]}</small></div><label class="tg"><input type="checkbox" data-k="${s[0]}" aria-label="${s[1]}"><span></span></label></div>`).join('');
+const bad=(k,on)=>document.querySelector(`[data-f="${k}"]`).classList.toggle('bad',on);
+['first','last','email'].forEach(k=>$(k).oninput=e=>{S[k]=e.target.value;bad(k,false);paint()});
+$('phone').oninput=e=>{e.target.value=fmtP(e.target.value);S.phone=e.target.value.replace(/\s/g,'');bad('phone',false);paint()};
+$('fan').onchange=e=>{S.fan=e.target.value;paint()};$('toifa').onchange=e=>{S.toifa=e.target.value;paint()};
+document.querySelectorAll('#sw input').forEach(i=>i.onchange=()=>{S.n[i.dataset.k]=i.checked;paint()});
+document.querySelectorAll('#th button').forEach(b=>b.onclick=()=>{S.theme=b.dataset.t;theme(S.theme);paint()});
+/* rasm */
+$('up').onclick=()=>$('file').click();
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;
+ if(f.size>2*1024*1024){$('ph-h').textContent='Rasm 2 MB dan katta. Kichikroq rasm tanlang.';$('ph-h').style.color='var(--bad)';return}
+ $('ph-h').textContent='JPG, PNG yoki WEBP, 2 MB gacha.';$('ph-h').style.color='';
+ const r=new FileReader();r.onload=()=>{S.photo=r.result;paint()};r.readAsDataURL(f);e.target.value=''};
+$('rm').onclick=()=>{S.photo='';paint()};
+/* toast */
+let tt;const toast=m=>{$('ts').textContent=m;$('ts').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('ts').classList.remove('on'),2200)};
+/* saqlash */
+function valid(){
+ const e1=!S.first.trim(),e2=!S.last.trim(),e3=!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(S.email.trim()),e4=S.phone.length!==9;
+ bad('first',e1);bad('last',e2);bad('email',e3);bad('phone',e4);
+ if(e1||e2||e3||e4){const f=document.querySelector('.f.bad input');f&&f.focus();return false}return true}
+function commit(){saved=JSON.parse(JSON.stringify(S));try{localStorage.setItem(K,JSON.stringify(saved))}catch(e){}paint();toast('O‘zgarishlar saqlandi ✓')}
+$('sv').onclick=()=>{if(!valid())return;
+ if(S.fan!==saved.fan){$('dt').textContent=`Fan «${saved.fan}» dan «${S.fan}» ga almashadi. Testlar va hisobotlar yangi fan bo‘yicha chiqadi, avvalgi natijalar saqlanadi.`;$('dg').showModal()}else commit()};
+$('dy').onclick=()=>{$('dg').close();commit()};
+$('dn').onclick=()=>{$('dg').close();S.fan=saved.fan;fill()};
+$('cn').onclick=()=>{S=JSON.parse(JSON.stringify(saved));['first','last','email','phone'].forEach(k=>bad(k,false));fill()};
+/* parol */
+$('pw').onclick=()=>{
+ const a=$('p0').value,b=$('p1').value,c=$('p2').value,e0=!a,e1=b.length<8,e2=b!==c;
+ bad('p0',e0);bad('p1',e1);bad('p2',e2);
+ if(e0||e1||e2)return;
+ ['p0','p1','p2'].forEach(i=>$(i).value='');toast('Parol yangilandi ✓')};
+fill();
+</script>
+</body>
+</html>
