@@ -2,8 +2,8 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>if(window.innerWidth<768)window.location.replace('Stella — Bosh sahifa (Mobile).html');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#2346e0">
 <script>(function(){try{var t=localStorage.getItem('stella-theme');if(t&&t!=='auto')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
 <title>Stella — Bosh sahifa</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -12,148 +12,240 @@
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1120;--card:#161b2f;--ink:#eef1fb;--mut:#98a1c2;--line:#262d47;--pri:#6d8bff;--pri-soft:#202a54;--ok:#4cc783;--ok-soft:#173826;--warn:#f0a94a;--warn-soft:#3a2b14;--l0:#1d2440;--l1:#243066;--l2:#2f4290;--l3:#4a66d8;--l4:#7f9bff}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#0d1120;--card:#161b2f;--ink:#eef1fb;--mut:#98a1c2;--line:#262d47;--pri:#6d8bff;--pri-soft:#202a54;--ok:#4cc783;--ok-soft:#173826;--warn:#f0a94a;--warn-soft:#3a2b14;--l0:#1d2440;--l1:#243066;--l2:#2f4290;--l3:#4a66d8;--l4:#7f9bff}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.45}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.45;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 button,select{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--pri);outline-offset:2px}
-svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-header{background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:12px 24px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
-.logo i{width:36px;height:36px;border-radius:10px;background:var(--pri);display:grid;place-items:center;color:#fff;font-style:normal;font-size:18px}
-nav{display:flex;gap:4px;margin:0 auto;overflow-x:auto}
-nav a{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;color:var(--mut);text-decoration:none;font-weight:500;white-space:nowrap}
-nav a.on{background:var(--pri-soft);color:var(--pri);box-shadow:inset 0 0 0 1px var(--line)}
-nav a{transition:background .15s,color .15s}
-nav a:hover:not(.on){background:var(--pri-soft);color:var(--pri)}
-.bell{position:relative;color:var(--mut);background:none;border:0;padding:4px}
-.bell b{position:absolute;top:-3px;right:-4px;background:var(--pri);color:#fff;border-radius:50%;width:16px;height:16px;font-size:10px;display:grid;place-items:center}
-.ava{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#2a3560,#4b5aa8);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
-main{max-width:1440px;margin:0 auto;padding:24px;display:grid;gap:20px}
-.r1{display:grid;grid-template-columns:1fr 2fr;gap:20px}
-.r2{display:grid;grid-template-columns:1fr 1.05fr 1.05fr;gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
-.head{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-weight:600}
-.head .ic{width:34px;height:34px;border-radius:9px;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center}
-.head a{margin-left:auto;color:var(--pri);font-size:12.5px;font-weight:500;text-decoration:none}
-.mut{color:var(--mut)}
-.chip{display:inline-block;padding:3px 12px;border-radius:7px;background:var(--pri-soft);color:var(--pri);border:1px solid var(--line);font-size:12.5px;font-weight:500}
-.prof{display:flex;gap:16px;align-items:center;margin-bottom:16px}
-.photo{width:92px;height:92px;border-radius:16px;background:linear-gradient(135deg,#1c2548,#4b5aa8);color:#fff;display:grid;place-items:center;font-size:30px;font-weight:700;flex:none}
-.prof h2{font-size:20px;font-weight:700;margin-bottom:6px}
-.stat{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
-.stat .ic{width:34px;height:34px;border-radius:9px;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center}
-.stat .v{margin-left:auto;font-size:19px;font-weight:700;display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}
-.up{color:var(--ok);font-size:12px;font-weight:500}
-.btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--pri);font-weight:500;text-decoration:none;margin-top:14px;transition:background .15s}
-.btn.c{justify-content:center}
-.btn:hover{background:var(--pri-soft)}
-.kpi{font-size:34px;font-weight:800;letter-spacing:-.5px}
-/* KPI chart */
-.kc{display:flex;flex-direction:column}
-.cw{position:relative;flex:1;min-height:200px;margin-top:8px}
-.cw svg{position:absolute;inset:0;width:100%;height:100%;stroke-width:1;touch-action:pan-y}
-.chart text{fill:var(--mut);font-size:10.5px;font-family:inherit;stroke:none}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;padding:5px 9px;border-radius:8px;white-space:nowrap;transform:translateX(-50%);display:none;z-index:2}
-#kcw{cursor:pointer}
-.mdl{position:fixed;inset:0;background:rgba(10,14,30,.55);display:grid;place-items:center;padding:20px;z-index:20}
-.mdl[hidden]{display:none}
-.mb{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;width:min(1100px,100%);max-height:100%;overflow:auto}
-.mb .cw{flex:none;height:min(58vh,520px)}
-.mb .cw svg{touch-action:none;cursor:grab}
-.tb{display:flex;gap:6px;margin-left:auto}
-.ib{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center}
-.ib:hover{background:var(--pri-soft)}
-.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.cal-h button{background:none;border:0;padding:4px 8px;color:var(--mut)}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;text-align:center}
-.cal .w{font-size:12px;color:var(--mut);padding:4px 0}
-.cal .d{aspect-ratio:1.45;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:500;color:var(--ink)}
-.cal .d.o{opacity:.4}
-.cal .l3,.cal .l4{color:#fff}
-.legend{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:16px;font-size:12px;color:var(--mut)}
-.legend i{display:flex;width:160px;height:10px;border-radius:5px;overflow:hidden}
-.legend i b{flex:1}
-.li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
-.li:first-of-type{border-top:0}
-.li>div{flex:1;min-width:0}
-.li b{display:block;font-weight:500;font-size:13.5px}
-.li small{color:var(--mut);font-size:12px}
-.li .amt{flex:none;color:var(--ok);font-size:13px;font-weight:500}
-.tick{width:22px;height:22px;border-radius:50%;border:2px solid var(--ok);color:var(--ok);display:grid;place-items:center;flex:none}
-.tick svg{width:12px;height:12px;stroke-width:3}
-.ti{width:34px;height:34px;border-radius:9px;color:#fff;display:grid;place-items:center;flex:none}
-.ti svg{width:17px;stroke:#fff}
+svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-.logout{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  color:var(--mut);
-  background:none;
-  border:0;
-  padding:6px 8px;
-  border-radius:8px;
-  text-decoration:none;
-  font-family:inherit;
-  font-size:14px;
-  font-weight:600;
-  cursor:pointer;
-  transition:.2s ease;
+/* Desktop header */
+@media (min-width: 769px){
+  header{background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:12px 24px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
+  .logo i{width:36px;height:36px;border-radius:10px;background:var(--pri);display:grid;place-items:center;color:#fff;font-style:normal;font-size:18px}
+  nav{display:flex;gap:4px;margin:0 auto;overflow-x:auto}
+  nav a{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;color:var(--mut);text-decoration:none;font-weight:500;white-space:nowrap}
+  nav a.on{background:var(--pri-soft);color:var(--pri);box-shadow:inset 0 0 0 1px var(--line)}
+  nav a{transition:background .15s,color .15s}
+  nav a:hover:not(.on){background:var(--pri-soft);color:var(--pri)}
+  .bell{position:relative;color:var(--mut);background:none;border:0;padding:4px}
+  .bell b{position:absolute;top:-3px;right:-4px;background:var(--pri);color:#fff;border-radius:50%;width:16px;height:16px;font-size:10px;display:grid;place-items:center}
+  .ava{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#2a3560,#4b5aa8);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+  main{max-width:1440px;margin:0 auto;padding:24px;display:grid;gap:20px}
+  .r1{display:grid;grid-template-columns:1fr 2fr;gap:20px}
+  .r2{display:grid;grid-template-columns:1fr 1.05fr 1.05fr;gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+  .head{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-weight:600}
+  .head .ic{width:34px;height:34px;border-radius:9px;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center}
+  .head a{margin-left:auto;color:var(--pri);font-size:12.5px;font-weight:500;text-decoration:none}
+  .mut{color:var(--mut)}
+  .chip{display:inline-block;padding:3px 12px;border-radius:7px;background:var(--pri-soft);color:var(--pri);border:1px solid var(--line);font-size:12.5px;font-weight:500}
+  .prof{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+  .photo{width:92px;height:92px;border-radius:16px;background:linear-gradient(135deg,#1c2548,#4b5aa8);color:#fff;display:grid;place-items:center;font-size:30px;font-weight:700;flex:none}
+  .prof h2{font-size:20px;font-weight:700;margin-bottom:6px}
+  .stat{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+  .stat .ic{width:34px;height:34px;border-radius:9px;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center}
+  .stat .v{margin-left:auto;font-size:19px;font-weight:700;display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}
+  .up{color:var(--ok);font-size:12px;font-weight:500}
+  .btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--pri);font-weight:500;text-decoration:none;margin-top:14px;transition:background .15s}
+  .btn.c{justify-content:center}
+  .btn:hover{background:var(--pri-soft)}
+  .kpi{font-size:34px;font-weight:800;letter-spacing:-.5px}
+  .kc{display:flex;flex-direction:column}
+  .cw{position:relative;flex:1;min-height:200px;margin-top:8px}
+  .cw svg{position:absolute;inset:0;width:100%;height:100%;stroke-width:1;touch-action:pan-y}
+  .chart text{fill:var(--mut);font-size:10.5px;font-family:inherit;stroke:none}
+  .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;padding:5px 9px;border-radius:8px;white-space:nowrap;transform:translateX(-50%);display:none;z-index:2}
+  #kcw{cursor:pointer}
+  .mdl{position:fixed;inset:0;background:rgba(10,14,30,.55);display:grid;place-items:center;padding:20px;z-index:20}
+  .mdl[hidden]{display:none}
+  .mb{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;width:min(1100px,100%);max-height:100%;overflow:auto}
+  .mb .cw{flex:none;height:min(58vh,520px)}
+  .mb .cw svg{touch-action:none;cursor:grab}
+  .tb{display:flex;gap:6px;margin-left:auto}
+  .ib{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center}
+  .ib:hover{background:var(--pri-soft)}
+  .cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .cal-h button{background:none;border:0;padding:4px 8px;color:var(--mut)}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;text-align:center}
+  .cal .w{font-size:12px;color:var(--mut);padding:4px 0}
+  .cal .d{aspect-ratio:1.45;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:500;color:var(--ink)}
+  .cal .d.o{opacity:.4}
+  .cal .l3,.cal .l4{color:#fff}
+  .legend{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:16px;font-size:12px;color:var(--mut)}
+  .legend i{display:flex;width:160px;height:10px;border-radius:5px;overflow:hidden}
+  .legend i b{flex:1}
+  .li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+  .li:first-of-type{border-top:0}
+  .li>div{flex:1;min-width:0}
+  .li b{display:block;font-weight:500;font-size:13.5px}
+  .li small{color:var(--mut);font-size:12px}
+  .li .amt{flex:none;color:var(--ok);font-size:13px;font-weight:500}
+  .tick{width:22px;height:22px;border-radius:50%;border:2px solid var(--ok);color:var(--ok);display:grid;place-items:center;flex:none}
+  .tick svg{width:12px;height:12px;stroke-width:3}
+  .ti{width:34px;height:34px;border-radius:9px;color:#fff;display:grid;place-items:center;flex:none}
+  .ti svg{width:17px;stroke:#fff}
+  .logout{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--mut);background:none;border:0;padding:6px 8px;border-radius:8px;text-decoration:none;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:.2s ease}
+  .logout svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .logout:hover{color:var(--bad);background:var(--bad-soft)}
+  .logout:active{transform:scale(.96)}
+  .tag{font-size:12.5px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--ok-soft);color:var(--ok);flex:none}
+  .tag.w{background:var(--warn-soft);color:var(--warn)}
+  .note{display:flex;gap:10px;align-items:center;color:var(--mut);font-size:13px;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+  .nsheet{position:fixed;inset:0;background:rgba(10,14,30,.5);opacity:0;visibility:hidden;transition:opacity .25s;z-index:60}
+  .nsheet.on{opacity:1;visibility:visible}
+  .nsheet .nb{position:absolute;top:0;right:0;bottom:0;width:360px;max-width:92vw;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1)}
+  .nsheet.on .nb{transform:translateX(0)}
+  .nb .nh{display:flex;align-items:center;gap:10px;padding:18px 18px 14px;border-bottom:1px solid var(--line);font-weight:700;font-size:16px}
+  .nb .nh .x{margin-left:auto;background:none;border:0;padding:6px;color:var(--mut);display:grid;place-items:center}
+  .nb .nh .x svg{width:22px;height:22px}
+  .nb .nl{overflow-y:auto;padding:4px 0;flex:1}
+  .nitem{display:flex;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);align-items:flex-start;transition:opacity .2s}
+  .nitem:last-child{border-bottom:0}
+  .nitem .ni{width:38px;height:38px;border-radius:10px;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center;flex:none}
+  .nitem .ni svg{width:19px;height:19px}
+  .nitem .ni.ok{background:var(--ok-soft);color:var(--ok)}
+  .nitem .ni.warn{background:var(--warn-soft);color:var(--warn)}
+  .nitem b{display:block;font-size:14px;font-weight:600;margin-bottom:2px}
+  .nitem small{color:var(--mut);font-size:12.5px;line-height:1.4;display:block}
+  .nitem .nt{color:var(--mut);font-size:11.5px;margin-top:4px;display:block}
+  .nb .nf{padding:14px 18px;border-top:1px solid var(--line)}
+  .nb .nf .btn{width:100%;margin:0}
 }
 
-.logout svg{
-  width:20px;
-  height:20px;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.8;
-  stroke-linecap:round;
-  stroke-linejoin:round;
+/* Mobile header */
+@media (max-width: 768px){
+  .header{background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;position:sticky;top:0;z-index:10}
+  .header .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px}
+  .header .logo i{width:32px;height:32px;border-radius:9px;background:var(--pri);display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px}
+  .header .ava{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#2a3560,#4b5aa8);color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
+  .header .bell{position:relative;color:var(--mut);background:none;border:0;padding:6px;margin-left:auto}
+  .header .bell svg{width:20px;height:20px}
+  .header .bell b{position:absolute;top:0;right:2px;background:var(--pri);color:#fff;border-radius:50%;width:15px;height:15px;font-size:9px;display:grid;place-items:center}
+  .header .burger{background:none;border:0;padding:6px;color:var(--ink);display:grid;place-items:center;margin-right:2px}
+  .header .burger svg{width:24px;height:24px}
+  main{padding:14px;display:grid;gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+  .head{display:flex;align-items:center;gap:9px;margin-bottom:12px;font-weight:600;font-size:15px}
+  .head .ic{width:30px;height:30px;border-radius:8px;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center;flex:none}
+  .head .ic svg{width:16px;height:16px}
+  .head a{margin-left:auto;color:var(--pri);font-size:12px;font-weight:500;text-decoration:none;white-space:nowrap}
+  .mut{color:var(--mut)}
+  .chip{display:inline-block;padding:3px 10px;border-radius:6px;background:var(--pri-soft);color:var(--pri);border:1px solid var(--line);font-size:12px;font-weight:500}
+  .prof{display:flex;gap:13px;align-items:center;margin-bottom:14px}
+  .photo{width:72px;height:72px;border-radius:14px;object-fit:cover;background:linear-gradient(135deg,#1c2548,#4b5aa8);flex:none}
+  .prof h2{font-size:18px;font-weight:700;margin-bottom:4px}
+  .prof .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .prof .row+.row{margin-top:4px}
+  .stats{display:grid;gap:8px}
+  .stat{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:11px;padding:11px 12px}
+  .stat .ic{width:30px;height:30px;border-radius:8px;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center;flex:none}
+  .stat .ic svg{width:16px;height:16px}
+  .stat .lbl{font-size:12px;color:var(--mut);line-height:1.3}
+  .stat .v{font-size:16px;font-weight:700;line-height:1.2;margin-left:auto;display:flex;flex-direction:column;align-items:flex-end}
+  .up{color:var(--ok);font-size:11px;font-weight:500}
+  .kpi{font-size:32px;font-weight:800;letter-spacing:-.5px}
+  .cw{position:relative;width:100%;height:180px;margin-top:6px}
+  .cw svg{position:absolute;inset:0;width:100%;height:100%;stroke-width:1;touch-action:pan-y}
+  .chart text{fill:var(--mut);font-size:10px;font-family:inherit;stroke:none}
+  .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:11px;font-weight:600;padding:4px 8px;border-radius:7px;white-space:nowrap;transform:translateX(-50%);display:none;z-index:2}
+  #kcw{cursor:pointer}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--pri);font-weight:500;text-decoration:none;margin-top:12px;transition:background .15s;font-size:14px}
+  .btn:hover{background:var(--pri-soft)}
+  .btn:active{transform:scale(.98)}
+  .mdl{position:fixed;inset:0;background:rgba(10,14,30,.6);display:grid;place-items:center;padding:12px;z-index:50}
+  .mdl[hidden]{display:none}
+  .mb{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;width:100%;max-height:90vh;overflow:auto}
+  .mb .head{font-size:14px}
+  .mb .cw{height:min(50vh,400px);flex:none}
+  .mb .cw svg{touch-action:none;cursor:grab}
+  .tb{display:flex;gap:5px;margin-left:auto}
+  .ib{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center}
+  .ib svg{width:16px;height:16px}
+  .ib:active{background:var(--pri-soft)}
+  .cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .cal-h button{background:none;border:0;padding:6px 10px;color:var(--mut)}
+  .cal-h button svg{width:18px;height:18px}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+  .cal .w{font-size:11px;color:var(--mut);padding:3px 0}
+  .cal .d{aspect-ratio:1.3;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:500;color:var(--ink)}
+  .cal .d.o{opacity:.35}
+  .cal .l3,.cal .l4{color:#fff}
+  .legend{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:12px;font-size:11px;color:var(--mut)}
+  .legend i{display:flex;width:120px;height:8px;border-radius:4px;overflow:hidden}
+  .legend i b{flex:1}
+  .li{display:flex;align-items:center;gap:11px;padding:10px 0;border-top:1px solid var(--line)}
+  .li:first-of-type{border-top:0}
+  .li>div{flex:1;min-width:0}
+  .li b{display:block;font-weight:500;font-size:13px;line-height:1.3}
+  .li small{color:var(--mut);font-size:11px}
+  .li .amt{flex:none;color:var(--ok);font-size:12px;font-weight:500}
+  .tick{width:22px;height:22px;border-radius:50%;border:2px solid var(--ok);color:var(--ok);display:grid;place-items:center;flex:none}
+  .tick svg{width:12px;height:12px;stroke-width:3}
+  .ti{width:32px;height:32px;border-radius:8px;color:#fff;display:grid;place-items:center;flex:none}
+  .ti svg{width:16px;stroke:#fff}
+  .tag{font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--ok-soft);color:var(--ok);flex:none}
+  .tag.w{background:var(--warn-soft);color:var(--warn)}
+  .note{display:flex;gap:9px;align-items:flex-start;color:var(--mut);font-size:12.5px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+  .note svg{width:18px;height:18px;flex:none;margin-top:1px}
+  .bnav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:20}
+  .bnav a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 8px;border-radius:10px;color:var(--mut);text-decoration:none;font-size:10px;font-weight:500;min-width:52px;transition:color .15s}
+  .bnav a svg{width:22px;height:22px}
+  .bnav a.on{color:var(--pri)}
+  .bnav a.on svg{stroke-width:2.2}
+  .bnav a:active{transform:scale(.92)}
+  .nsheet{position:fixed;inset:0;background:rgba(10,14,30,.5);opacity:0;visibility:hidden;transition:opacity .25s;z-index:60;display:flex;align-items:flex-end}
+  .nsheet.on{opacity:1;visibility:visible}
+  .nsheet .nb{background:var(--card);width:100%;max-height:72vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1)}
+  .nsheet.on .nb{transform:translateY(0)}
+  .nb .nh{display:flex;align-items:center;gap:10px;padding:16px 18px 12px;border-bottom:1px solid var(--line);font-weight:700;font-size:16px}
+  .nb .nh .x{margin-left:auto;background:none;border:0;padding:6px;color:var(--mut);display:grid;place-items:center}
+  .nb .nh .x svg{width:22px;height:22px}
+  .nb .nl{overflow-y:auto;padding:4px 0}
+  .nitem{display:flex;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);align-items:flex-start;transition:opacity .2s}
+  .nitem:last-child{border-bottom:0}
+  .nitem .ni{width:38px;height:38px;border-radius:10px;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center;flex:none}
+  .nitem .ni svg{width:19px;height:19px}
+  .nitem .ni.ok{background:var(--ok-soft);color:var(--ok)}
+  .nitem .ni.warn{background:var(--warn-soft);color:var(--warn)}
+  .nitem b{display:block;font-size:14px;font-weight:600;margin-bottom:2px}
+  .nitem small{color:var(--mut);font-size:12.5px;line-height:1.4;display:block}
+  .nitem .nt{color:var(--mut);font-size:11px;margin-top:4px;display:block}
+  .nb .nf{padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+  .nb .nf .btn{width:100%}
+  .drawer{position:fixed;top:0;left:0;bottom:0;width:280px;max-width:82vw;background:var(--card);border-right:1px solid var(--line);z-index:41;transform:translateX(-100%);transition:transform .28s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top,0px)) 0 calc(14px + env(safe-area-inset-bottom,0px))}
+  .drawer.on{transform:translateX(0)}
+  .drawer .dh{display:flex;align-items:center;gap:10px;padding:0 18px 16px;border-bottom:1px solid var(--line);margin-bottom:8px}
+  .drawer .dh .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px}
+  .drawer .dh .logo i{width:32px;height:32px;border-radius:9px;background:var(--pri);display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px}
+  .drawer .dh .x{background:none;border:0;padding:6px;color:var(--mut);margin-left:auto;display:grid;place-items:center}
+  .drawer .dh .x svg{width:22px;height:22px}
+  .drawer nav{display:flex;flex-direction:column;gap:2px;padding:0 10px;flex:1;overflow-y:auto}
+  .drawer nav a{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:11px;color:var(--mut);text-decoration:none;font-weight:500;font-size:15px}
+  .drawer nav a svg{width:21px;height:21px}
+  .drawer nav a.on{background:var(--pri-soft);color:var(--pri)}
+  .drawer nav a:active{background:var(--pri-soft)}
+  .drawer .dlogout{display:flex;align-items:center;gap:12px;padding:13px 14px;margin:8px 10px 0;border-radius:11px;color:#e53935;text-decoration:none;font-weight:600;font-size:15px}
+  .drawer .dlogout svg{width:21px;height:21px}
+  .drawer .dlogout:active{background:var(--bad-soft)}
+  .ov{position:fixed;inset:0;background:rgba(10,14,30,.5);opacity:0;visibility:hidden;transition:opacity .25s;z-index:40}
+  .ov.on{opacity:1;visibility:visible}
 }
 
-.logout:hover{
-  color:var(--bad);
-  background:var(--bad-soft);
+@media (max-width: 1100px){
+  .r1,.r2{grid-template-columns:1fr}
 }
-
-.logout:active{
-  transform:scale(.96);
+@media (max-width: 700px){
+  header{padding:10px 14px}
+  nav a span{display:none}
+  main{padding:14px}
 }
-
-.tag{font-size:12.5px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--ok-soft);color:var(--ok);flex:none}
-.tag.w{background:var(--warn-soft);color:var(--warn)}
-.note{display:flex;gap:10px;align-items:center;color:var(--mut);font-size:13px;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px}
-@media(max-width:1100px){.r1,.r2{grid-template-columns:1fr}}
-@media(max-width:700px){header{padding:10px 14px}nav a span{display:none}main{padding:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-/* Notifications panel (desktop) */
-.nsheet{position:fixed;inset:0;background:rgba(10,14,30,.5);opacity:0;visibility:hidden;transition:opacity .25s;z-index:60}
-.nsheet.on{opacity:1;visibility:visible}
-.nsheet .nb{position:absolute;top:0;right:0;bottom:0;width:360px;max-width:92vw;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1)}
-.nsheet.on .nb{transform:translateX(0)}
-.nb .nh{display:flex;align-items:center;gap:10px;padding:18px 18px 14px;border-bottom:1px solid var(--line);font-weight:700;font-size:16px}
-.nb .nh .x{margin-left:auto;background:none;border:0;padding:6px;color:var(--mut);display:grid;place-items:center}
-.nb .nh .x svg{width:22px;height:22px}
-.nb .nl{overflow-y:auto;padding:4px 0;flex:1}
-.nitem{display:flex;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);align-items:flex-start;transition:opacity .2s}
-.nitem:last-child{border-bottom:0}
-.nitem .ni{width:38px;height:38px;border-radius:10px;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center;flex:none}
-.nitem .ni svg{width:19px;height:19px}
-.nitem .ni.ok{background:var(--ok-soft);color:var(--ok)}
-.nitem .ni.warn{background:var(--warn-soft);color:var(--warn)}
-.nitem b{display:block;font-size:14px;font-weight:600;margin-bottom:2px}
-.nitem small{color:var(--mut);font-size:12.5px;line-height:1.4;display:block}
-.nitem .nt{color:var(--mut);font-size:11.5px;margin-top:4px;display:block}
-.nb .nf{padding:14px 18px;border-top:1px solid var(--line)}
-.nb .nf .btn{width:100%;margin:0}
-/* Ultrakeng ekran: kontentni cheklash */
-header{padding-left:max(24px,calc((100vw - 1280px)/2));padding-right:max(24px,calc((100vw - 1280px)/2))}
-main{max-width:1280px}
 </style>
 </head>
 <body>
+
+<!-- Desktop Header -->
 <header>
   <div class="logo"><i>★</i>Stella</div>
   <nav aria-label="Asosiy menyu">
@@ -175,88 +267,87 @@ main{max-width:1280px}
   <div class="ava" aria-label="Asror To‘xtayev">AT</div>
 </header>
 
+<!-- Mobile Header -->
+<header class="header">
+  <button class="burger" id="burger" aria-label="Menyu ochish"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <div class="logo"><i>★</i>Stella</div>
+  <button class="bell" aria-label="Bildirishnomalar: 3 ta"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></svg><b>3</b></button>
+  <div class="ava" aria-label="Asror To‘xtayev">AT</div>
+</header>
+
 <main>
-  <div class="r1">
-    <section class="card" aria-label="Profil">
-      <div class="prof">
-        <img src="profile_pic.avif"  class="photo">
-        <div>
-          <h2>Asror To‘xtayev</h2>
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="mut">Fan</span><span class="chip">Matematika</span></div>
-          <div style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap"><span class="mut">Toifa</span><span class="chip">2-toifa</span></div>
-        </div>
+  <!-- Profil -->
+  <section class="card" aria-label="Profil">
+    <div class="prof">
+      <img src="profile_pic.avif" class="photo" alt="Profil rasmi">
+      <div>
+        <h2>Asror To‘xtayev</h2>
+        <div class="row"><span class="mut" style="font-size:12px">Fan</span><span class="chip">Matematika</span></div>
+        <div class="row"><span class="mut" style="font-size:12px">Toifa</span><span class="chip">2-toifa</span></div>
       </div>
-      <div class="stat"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/><circle cx="20" cy="6" r="1.5"/></svg></span>Oxirgi natija<span class="v">78 ball<span class="up">↑ 8 ball</span></span></div>
-      <div class="stat"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/></svg></span>O‘rtacha natija<span class="v">72 ball<span class="up">↑ 5 ball</span></span></div>
-      <div class="stat"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/></svg></span>Haftalik to‘lov<span class="v">15 000 so‘m<span class="up" style="color:var(--pri)">3 kun qoldi</span></span></div>
-    </section>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/><circle cx="20" cy="6" r="1.5"/></svg></span><span class="lbl">Oxirgi natija</span><span class="v">78 ball<span class="up">↑ 8 ball</span></span></div>
+      <div class="stat"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/></svg></span><span class="lbl">O‘rtacha natija</span><span class="v">72 ball<span class="up">↑ 5 ball</span></span></div>
+      <div class="stat"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/></svg></span><span class="lbl">Haftalik to‘lov</span><span class="v">15 000 so‘m<span class="up" style="color:var(--pri)">3 kun qoldi</span></span></div>
+    </div>
+  </section>
 
-    <section class="card kc" aria-label="Ball dinamikasi">
-      <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>Ball dinamikasi <span class="mut" style="margin-left:auto;font-weight:500">May 2024</span></div>
-      <div class="kpi">78 <small>ball</small></div>
-      <div style="font-size:13px"><span class="up">+9</span> <span class="mut">o‘tgan oyga nisbatan</span></div>
-      <div class="cw" id="kcw" title="Batafsil ko‘rish uchun bosing"><svg class="chart" id="ch" role="img" aria-label="Oylik KPI grafigi"></svg><div class="tip"></div></div>
-      <button class="btn c" id="more">Batafsil ko‘rish</button>
-    </section>
-  </div>
+  <!-- Ball dinamikasi -->
+  <section class="card" aria-label="Ball dinamikasi">
+    <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>Ball dinamikasi<span class="mut" style="margin-left:auto;font-weight:500;font-size:12px">May 2024</span></div>
+    <div class="kpi">78 <small style="font-size:16px;font-weight:500">ball</small></div>
+    <div style="font-size:12.5px;margin-bottom:4px"><span class="up">+9</span> <span class="mut">o‘tgan oyga nisbatan</span></div>
+    <div class="cw" id="kcw" title="Batafsil ko‘rish uchun bosing"><svg class="chart" id="ch" role="img" aria-label="Oylik KPI grafigi"></svg><div class="tip"></div></div>
+    <button class="btn" id="more">Batafsil ko‘rish</button>
+  </section>
 
-  <div class="r2">
-    <section class="card" aria-label="Faollik kalendari">
-      <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>Faollik kalendari</div>
-      <div class="cal-h"><button id="pm" aria-label="Oldingi oy"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b id="cm" style="font-weight:500"></b><button id="nm" aria-label="Keyingi oy"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
-      <div class="cal" id="cal"></div>
-      <div class="legend">Faollik darajasi <span>Kam</span><i><b style="background:var(--l0)"></b><b style="background:var(--l1)"></b><b style="background:var(--l2)"></b><b style="background:var(--l3)"></b><b style="background:var(--l4)"></b></i><span>Yuqori</span></div>
-    </section>
+  <!-- Faollik kalendari -->
+  <section class="card" aria-label="Faollik kalendari">
+    <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>Faollik kalendari</div>
+    <div class="cal-h"><button id="pm" aria-label="Oldingi oy"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b id="cm" style="font-weight:500;font-size:14px"></b><button id="nm" aria-label="Keyingi oy"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    <div class="cal" id="cal"></div>
+    <div class="legend">Faollik <span>Kam</span><i><b style="background:var(--l0)"></b><b style="background:var(--l1)"></b><b style="background:var(--l2)"></b><b style="background:var(--l3)"></b><b style="background:var(--l4)"></b></i><span>Yuqori</span></div>
+  </section>
 
-    <section class="card" aria-label="So‘nggi ishlangan testlar">
-      <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>So‘nggi ishlangan testlar<a href="Stella — Testlar.html">Barchasi</a></div>
-      <div id="tl">
-        <div class="li"><span class="ti" style="background:#2f9e5f"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg></span><div><b>Mutaxassislik — 1-sinov</b><small>26 Noyabr, 2026</small></div><span class="tag">92 ball</span></div>
-        <div class="li"><span class="ti" style="background:#4d6fe0"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/></svg></span><div><b>Pedagogik — 1-sinov</b><small>24 Noyabr, 2026</small></div><span class="tag w">70 ball</span></div>
-        <div class="li"><span class="ti" style="background:#6d8bff"><svg viewBox="0 0 24 24"><path d="M4 18c4-12 8 4 16-12"/></svg></span><div><b>To‘liq attestatsiya — 1-sinov</b><small>22 Noyabr, 2026</small></div><span class="tag w">78 ball</span></div>
-        <div class="li"><span class="ti" style="background:#2f9e5f"><svg viewBox="0 0 24 24"><path d="M6 5h12L11 12l7 7H6"/></svg></span><div><b>Mutaxassislik — 2-sinov</b><small>20 Noyabr, 2026</small></div><span class="tag">84 ball</span></div>
-        <div class="li"><span class="ti" style="background:#9b6df0"><svg viewBox="0 0 24 24"><path d="M6 20V10M12 20V4M18 20v-7"/></svg></span><div><b>Pedagogik — 2-sinov</b><small>18 Noyabr, 2026</small></div><span class="tag w">74 ball</span></div>
-      </div>
-      <a href="Stella — Testlar.html" class="btn c">Barcha testlarni ko‘rish</a>
-    </section>
+  <!-- So'nggi testlar -->
+  <section class="card" aria-label="So‘nggi ishlangan testlar">
+    <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>So‘nggi testlar<a href="#">Barchasi</a></div>
+    <div id="tl"></div>
+    <a href="Stella — Testlar.html" class="btn">Barcha testlar</a>
+  </section>
 
-    <section class="card" aria-label="So‘nggi to‘lovlar">
-      <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></span>So‘nggi to‘lovlar<a href="Stella — Balans.html">Barchasi</a></div>
-      <div id="pl">
-        <div class="li"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><div><b>13 May – 19 May, 2024</b><small>20 May, 2024</small></div><span class="amt">+15 000 so‘m</span></div>
-        <div class="li"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><div><b>6 May – 12 May, 2024</b><small>13 May, 2024</small></div><span class="amt">+15 000 so‘m</span></div>
-        <div class="li"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><div><b>29 Apr – 5 May, 2024</b><small>6 May, 2024</small></div><span class="amt">+15 000 so‘m</span></div>
-        <div class="li"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><div><b>22 Apr – 28 Apr, 2024</b><small>29 Apr, 2024</small></div><span class="amt">+15 000 so‘m</span></div>
-        <div class="li"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><div><b>15 Apr – 21 Apr, 2024</b><small>22 Apr, 2024</small></div><span class="amt">+15 000 so‘m</span></div>
-      </div>
-      <a href="Stella — Balans.html" class="btn c">Barcha to‘lovlarni ko‘rish</a>
-    </section>
-  </div>
+  <!-- So'nggi to'lovlar -->
+  <section class="card" aria-label="So‘nggi to‘lovlar">
+    <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></span>So‘nggi to‘lovlar<a href="#">Barchasi</a></div>
+    <div id="pl"></div>
+    <a href="Stella — Balans.html" class="btn">Barcha to‘lovlar</a>
+  </section>
 
   <div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>To‘lov haftada bir marta amalga oshiriladi. Test ishlash sonidan qat’i nazar, haftalik to‘lov miqdori o‘zgarmaydi.</div>
 </main>
 
-<div class="mdl" id="md" hidden role="dialog" aria-modal="true" aria-label="KPI ko‘rsatkich — batafsil">
-  <div class="mb">
-    <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>KPI ko‘rsatkich · May 2024
-      <div class="tb">
-        <button class="ib" id="zi" aria-label="Kattalashtirish"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-        <button class="ib" id="zo" aria-label="Kichiklashtirish"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-        <button class="ib" id="zr" aria-label="Asl holatga qaytarish"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-        <button class="ib" id="x" aria-label="Yopish"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      </div>
-    </div>
-    <div class="kpi">78 ball</div>
-    <div style="font-size:13px"><span class="up">+9 ball</span> <span class="mut">o‘tgan oyga nisbatan</span></div>
-    <div class="cw" id="mw"><svg class="chart" id="mch" role="img" aria-label="Kattalashtiriladigan KPI grafigi"></svg><div class="tip"></div></div>
-    <p class="mut" style="font-size:12.5px;margin-top:10px">Sichqoncha g‘ildiragi yoki ikki barmoq bilan kattalashtiring, sudrab suring. Kattalashtirgan sari oraliq nuqtalar ko‘rinadi.</p>
+<!-- Drawer -->
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Menyu">
+  <div class="dh">
+    <div class="logo"><i>★</i>Stella</div>
+    <button class="x" id="dx" aria-label="Menyu yopish"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
-</div>
+  <nav aria-label="Asosiy menyu">
+    <a href="Stella — Bosh sahifa.html" class="on" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Bosh sahifa</a>
+    <a href="Stella — Testlar.html"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Testlar</a>
+    <a href="Stella — Hisobotlar.html"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15l3-4 3 3 4-6"/></svg>Hisobotlar</a>
+    <a href="Stella — Balans.html"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>Balans</a>
+    <a href="Stella — Sozlamalar.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Sozlamalar</a>
+  </nav>
+  <a href="index.html" class="dlogout"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M13 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/></svg>Chiqish</a>
+</aside>
 
-<!-- Bildirishnomalar panel -->
+<!-- Bildirishnomalar modal -->
 <div class="nsheet" id="nsheet" role="dialog" aria-modal="true" aria-label="Bildirishnomalar">
   <div class="nb">
-    <div class="nh"><span class="ic" style="width:32px;height:32px;border-radius:9px;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center"><svg viewBox="0 0 24 24" style="width:17px;height:17px"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></svg></span>Bildirishnomalar
+    <div class="nh"><span class="ic" style="width:30px;height:30px;border-radius:8px;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center"><svg viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></svg></span>Bildirishnomalar
       <button class="x" id="nx" aria-label="Yopish"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="nl">
@@ -269,9 +360,44 @@ main{max-width:1280px}
   </div>
 </div>
 
+<!-- Bottom navigation -->
+<nav class="bnav" aria-label="Asosiy menyu">
+  <a href="Stella — Bosh sahifa.html" class="on" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Bosh</a>
+  <a href="Stella — Testlar.html"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Testlar</a>
+  <a href="Stella — Hisobotlar.html"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15l3-4 3 3 4-6"/></svg>Hisobot</a>
+  <a href="Stella — Balans.html"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>Balans</a>
+  <a href="Stella — Sozlamalar.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Sozlamalar</a>
+</nav>
+
+<!-- Modal -->
+<div class="mdl" id="md" hidden role="dialog" aria-modal="true" aria-label="KPI ko‘rsatkich — batafsil">
+  <div class="mb">
+    <div class="head"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>KPI · May 2024
+      <div class="tb">
+        <button class="ib" id="zi" aria-label="Kattalashtirish"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button class="ib" id="zo" aria-label="Kichiklashtirish"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button class="ib" id="zr" aria-label="Asl holat"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        <button class="ib" id="x" aria-label="Yopish"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+    <div class="kpi">78 ball</div>
+    <div style="font-size:12.5px;margin-bottom:4px"><span class="up">+9 ball</span> <span class="mut">o‘tgan oyga nisbatan</span></div>
+    <div class="cw" id="mw"><svg class="chart" id="mch" role="img" aria-label="Kattalashtiriladigan KPI grafigi"></svg><div class="tip"></div></div>
+  </div>
+</div>
+
 <script>
 const $=id=>document.getElementById(id);
-/* Bildirishnomalar panel */
+const chk='<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
+
+/* Drawer menyu */
+const ov=$('ov'),drawer=$('drawer');
+const openD=()=>{ov.classList.add('on');drawer.classList.add('on');document.body.style.overflow='hidden'};
+const closeD=()=>{ov.classList.remove('on');drawer.classList.remove('on');document.body.style.overflow=''};
+$('burger').onclick=openD;$('dx').onclick=closeD;ov.onclick=closeD;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD()});
+
+/* Bildirishnomalar modal */
 const ns=$('nsheet');
 const openN=()=>{ns.classList.add('on');document.body.style.overflow='hidden'};
 const closeN=()=>{ns.classList.remove('on');document.body.style.overflow=''};
@@ -280,35 +406,44 @@ ns.onclick=e=>{if(e.target===ns)closeN()};
 $('nr').onclick=()=>{document.querySelectorAll('.nitem').forEach(n=>n.style.opacity='.5');const b=document.querySelector('.bell b');if(b)b.remove();closeN()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeN()});
 
-/* KPI grafik: 31 kun x 4 o‘lchov (har 6 soatda) = 124 nuqta */
+/* To‘lovlar */
+$('pl').innerHTML=[['13 May – 19 May, 2024','20 May, 2024'],['6 May – 12 May, 2024','13 May, 2024'],['29 Apr – 5 May, 2024','6 May, 2024'],['22 Apr – 28 Apr, 2024','29 Apr, 2024'],['15 Apr – 21 Apr, 2024','22 Apr, 2024']].map(p=>`<div class="li"><span class="tick">${chk}</span><div><b>${p[0]}</b><small>${p[1]}</small></div><span class="amt">+15 000 so‘m</span></div>`).join('');
+
+/* Testlar */
+const ic=['<path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/>','<path d="M12 4l9 16H3z"/>','<path d="M4 18c4-12 8 4 16-12"/>','<path d="M6 5h12L11 12l7 7H6"/>','<path d="M6 20V10M12 20V4M18 20v-7"/>'];
+const cs=['#2f9e5f','#4d6fe0','#6d8bff','#2f9e5f','#9b6df0'];
+$('tl').innerHTML=[['Mutaxassislik — 1-sinov','26 Noyabr, 2026',92],['Pedagogik — 1-sinov','24 Noyabr, 2026',70],['To‘liq attestatsiya — 1-sinov','22 Noyabr, 2026',78],['Mutaxassislik — 2-sinov','20 Noyabr, 2026',84],['Pedagogik — 2-sinov','18 Noyabr, 2026',74]].map((t,i)=>`<div class="li"><span class="ti" style="background:${cs[i]}"><svg viewBox="0 0 24 24">${ic[i]}</svg></span><div><b>${t[0]}</b><small>${t[1]}</small></div><span class="tag ${t[2]<80?'w':''}">${t[2]} ball</span></div>`).join('');
+
+/* KPI grafik */
 function rnd(s){return()=>(s=(s*9301+49297)%233280)/233280}
 const N=124,D=[];
 (()=>{const r=rnd(7);for(let k=0;k<N;k++){const t=k/(N-1);D.push(Math.min(97,Math.max(8,38+50.33*Math.pow(t,1.3)+(r()-.5)*10*(1-t*.5))))}D[N-1]=78})();
 const lab=k=>(Math.floor(k/4)+1)+' May, '+String((k%4)*6).padStart(2,'0')+':00';
+
 function Chart(box,zoom){
  const svg=box.querySelector('svg'),tip=box.querySelector('.tip'),c={a:0,b:N-1,hk:null};
  let w=0,h=0,S=null;
  c.draw=()=>{
   if(!w||!h)return;
-  const L=zoom?46:40,R=14,T=12,B=28,pw=w-L-R,ph=h-T-B,a=c.a,b=c.b,i0=Math.max(0,Math.floor(a)),i1=Math.min(N-1,Math.ceil(b));
+  const L=zoom?40:34,R=12,T=10,B=24,pw=w-L-R,ph=h-T-B,a=c.a,b=c.b,i0=Math.max(0,Math.floor(a)),i1=Math.min(N-1,Math.ceil(b));
   let lo=0,hi=100;
   if(zoom){let mn=1e9,mx=-1e9;for(let k=i0;k<=i1;k++){mn=Math.min(mn,D[k]);mx=Math.max(mx,D[k])}const p=Math.max((mx-mn)*.2,2);lo=Math.max(0,mn-p);hi=Math.min(100,mx+p)}
   const X=k=>L+(k-a)/(b-a)*pw,Y=v=>T+(1-(v-lo)/(hi-lo))*ph,pp=pw/(b-a);
   S={L,pw};
   let g='';
-  for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,y=Y(v);g+=`<line x1="${L}" x2="${w-R}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${L-8}" y="${y+3}" text-anchor="end">${v.toFixed(hi-lo<20?1:0)}</text>`}
-  const tx=(x,s)=>x<L-1||x>w-R+1?'':`<text x="${x}" y="${h-8}" text-anchor="middle">${s}</text>`;
+  for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,y=Y(v);g+=`<line x1="${L}" x2="${w-R}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${L-6}" y="${y+3}" text-anchor="end">${v.toFixed(hi-lo<20?1:0)}</text>`}
+  const tx=(x,s)=>x<L-1||x>w-R+1?'':`<text x="${x}" y="${h-6}" text-anchor="middle">${s}</text>`;
   if(pp>=34){for(let k=i0;k<=i1;k++)g+=tx(X(k),k%4?String((k%4)*6).padStart(2,'0')+':00':(k/4+1)+' May')}
-  else{const st=[1,2,5,10].find(s=>pp*4*s>=36)||10;for(let d=0;d<31;d+=st)g+=tx(X(d*4),d+1)}
+  else{const st=[1,2,5,10].find(s=>pp*4*s>=32)||10;for(let d=0;d<31;d+=st)g+=tx(X(d*4),d+1)}
   const f=Math.max(0,i0-1),l=Math.min(N-1,i1+1);let d='';
   for(let k=f;k<=l;k++)d+=(d?'L':'M')+X(k).toFixed(1)+' '+Y(D[k]).toFixed(1);
   const id='cp'+svg.id;
-  g+=`<clipPath id="${id}"><rect x="${L}" y="${T-4}" width="${pw}" height="${ph+8}"/></clipPath><g clip-path="url(#${id})"><path d="${d}L${X(l)} ${T+ph}L${X(f)} ${T+ph}Z" fill="var(--pri)" opacity=".12" stroke="none"/><path d="${d}" fill="none" stroke="var(--pri)" stroke-width="2" stroke-linejoin="round"/>`;
-  if(pp>=10){const r=pp>=34?4.5:pp>=18?3.5:2.5;for(let k=i0;k<=i1;k++)g+=`<circle cx="${X(k)}" cy="${Y(D[k])}" r="${r}" fill="var(--card)" stroke="var(--pri)" stroke-width="2"/>`}
+  g+=`<clipPath id="${id}"><rect x="${L}" y="${T-3}" width="${pw}" height="${ph+6}"/></clipPath><g clip-path="url(#${id})"><path d="${d}L${X(l)} ${T+ph}L${X(f)} ${T+ph}Z" fill="var(--pri)" opacity=".12" stroke="none"/><path d="${d}" fill="none" stroke="var(--pri)" stroke-width="2" stroke-linejoin="round"/>`;
+  if(pp>=10){const r=pp>=34?4:pp>=18?3:2;for(let k=i0;k<=i1;k++)g+=`<circle cx="${X(k)}" cy="${Y(D[k])}" r="${r}" fill="var(--card)" stroke="var(--pri)" stroke-width="1.8"/>`}
   g+='</g>';
   if(c.hk!=null){const x=X(c.hk),y=Y(D[c.hk]);
-   g+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${T+ph}" stroke="var(--mut)" stroke-dasharray="3 3"/><circle cx="${x}" cy="${y}" r="5" fill="var(--pri)" stroke="var(--card)" stroke-width="2"/>`;
-   tip.textContent=lab(c.hk)+' · '+D[c.hk].toFixed(2)+'%';tip.style.display='block';tip.style.left=Math.min(Math.max(x,70),w-70)+'px';tip.style.top=Math.max(y-44,0)+'px';
+   g+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${T+ph}" stroke="var(--mut)" stroke-dasharray="3 3"/><circle cx="${x}" cy="${y}" r="4.5" fill="var(--pri)" stroke="var(--card)" stroke-width="2"/>`;
+   tip.textContent=lab(c.hk)+' · '+D[c.hk].toFixed(1)+'%';tip.style.display='block';tip.style.left=Math.min(Math.max(x,60),w-60)+'px';tip.style.top=Math.max(y-40,0)+'px';
   }else tip.style.display='none';
   svg.innerHTML=g;
  };

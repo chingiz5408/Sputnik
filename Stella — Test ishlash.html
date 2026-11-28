@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>if(window.innerWidth<768)window.location.replace('Stella — Test ishlash (Mobile).html');</script>
+<meta name="theme-color" content="#2346e0">
+<script>if(window.innerWidth<768)document.documentElement.classList.add('mobile');</script>
 <script>(function(){try{var t=localStorage.getItem('stella-theme');if(t&&t!=='auto')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
 <title>Stella — Test ishlash</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -13,11 +14,13 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1120;--card:#161b2f;--ink:#eef1fb;--mut:#98a1c2;--line:#262d47;--pri:#6d8bff;--pri-soft:#202a54;--ok:#4cc783;--ok-soft:#173826;--warn:#f0a94a;--warn-soft:#3a2b14;--bad:#f07b7b;--bad-soft:#3d1c1c}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#0d1120;--card:#161b2f;--ink:#eef1fb;--mut:#98a1c2;--line:#262d47;--pri:#6d8bff;--pri-soft:#202a54;--ok:#4cc783;--ok-soft:#173826;--warn:#f0a94a;--warn-soft:#3a2b14;--bad:#f07b7b;--bad-soft:#3d1c1c}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.45}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.45;-webkit-user-select:none;user-select:none}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--pri);outline-offset:2px}
 svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Header (desktop) */
 header{background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:12px 24px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
 .logo i{width:36px;height:36px;border-radius:10px;background:var(--pri);display:grid;place-items:center;color:#fff;font-style:normal;font-size:18px}
@@ -29,11 +32,14 @@ nav a.on{background:var(--pri-soft);color:var(--pri);box-shadow:inset 0 0 0 1px 
 .bell{position:relative;color:var(--mut);background:none;border:0;padding:4px}
 .bell b{position:absolute;top:-3px;right:-4px;background:var(--pri);color:#fff;border-radius:50%;width:16px;height:16px;font-size:10px;display:grid;place-items:center}
 .ava{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#2a3560,#4b5aa8);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
-main{max-width:1200px;margin:0 auto;padding:24px;display:grid;gap:20px}
+
+/* Main */
+main{max-width:1200px;margin:0 auto;display:grid;gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
 .mut{color:var(--mut)}
 .chip{display:inline-block;padding:3px 12px;border-radius:7px;background:var(--pri-soft);color:var(--pri);border:1px solid var(--line);font-size:12.5px;font-weight:500}
-/* yuqori panel */
+
+/* Top bar */
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--mut);text-decoration:none;font-size:13px;font-weight:500;margin-bottom:6px}
 .back:hover{color:var(--pri)}
@@ -42,8 +48,11 @@ main{max-width:1200px;margin:0 auto;padding:24px;display:grid;gap:20px}
 .timer small{display:block;font-size:11.5px;font-weight:500;color:var(--mut);line-height:1.1}
 .timer svg{width:22px;height:22px;color:var(--pri)}
 .timer.low{border-color:var(--warn);color:var(--warn)}.timer.low svg{color:var(--warn)}
+
+/* Layout */
 .layout{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start}
-/* savol */
+
+/* Question */
 .prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:-4px 0 18px}
 .prog b{display:block;height:100%;background:var(--pri);border-radius:3px;transition:width .25s}
 .qh{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
@@ -70,7 +79,8 @@ main{max-width:1200px;margin:0 auto;padding:24px;display:grid;gap:20px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .btn.fill{background:var(--pri);color:#fff;border-color:var(--pri)}
 .btn.fill:hover:not(:disabled){background:var(--pri);filter:brightness(1.08)}
-/* yon panel */
+
+/* Side panel */
 .side{position:sticky;top:calc(20px + env(safe-area-inset-top,0px));display:grid;gap:16px}
 .sh{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin-bottom:10px}
 .sh span:last-child{color:var(--mut);font-size:12.5px;font-weight:500}
@@ -87,6 +97,8 @@ main{max-width:1200px;margin:0 auto;padding:24px;display:grid;gap:20px}
 .pr{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}
 .pr b{display:block;height:100%;background:var(--ok);border-radius:4px;transition:width .25s}
 .side .btn{width:100%}
+
+/* Dialogs & Overlays */
 dialog{border:1px solid var(--line);border-radius:18px;padding:24px;max-width:420px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
 dialog::backdrop{background:rgba(10,15,35,.5)}
 dialog h2{font-size:18px;margin-bottom:4px}
@@ -95,7 +107,6 @@ dialog h2{font-size:18px;margin-bottom:4px}
 .sum b{display:block;font-size:24px;font-weight:800}
 .sum small{color:var(--mut);font-size:12px}
 .acts{display:flex;gap:10px;margin-top:18px}.acts .btn{flex:1}
-body{-webkit-user-select:none;user-select:none}
 .ov{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}
 .ov[hidden]{display:none}
 .ovc{max-width:480px;width:100%}
@@ -107,15 +118,85 @@ body{-webkit-user-select:none;user-select:none}
 .ico{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px}
 .ico svg{width:30px;height:30px}
 .ico.w{background:var(--warn-soft);color:var(--warn)}.ico.k{background:var(--ok-soft);color:var(--ok)}
-@media(max-width:1000px){.layout{grid-template-columns:1fr}.side{position:static}}
-@media(max-width:700px){header{padding:10px 14px}nav a span,.logout span{display:none}main{padding:14px}.q{font-size:17px}.foot .btn{padding:11px 14px}}
+
+/* Mobile adjustments */
+@media(max-width:1100px){header{padding:12px 16px}main{padding:20px 16px}.layout{gap:16px}.side{position:static}}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:static}}
+@media(max-width:768px){
+  header{display:none}
+  main{padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(20px + env(safe-area-inset-bottom,0px));gap:14px}
+  .card{border-radius:16px;padding:16px}
+  .chip{padding:3px 10px;border-radius:6px;font-size:12px}
+  .bar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .bar h1{font-size:19px}
+  .bar .sub{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}
+  .timer{padding:8px 13px;font-size:20px;border-radius:13px}
+  .timer small{font-size:11px}
+  .timer svg{width:20px;height:20px}
+  .prog{margin:-2px 0 16px}
+  .qh{gap:9px;margin-bottom:12px}
+  .tag{font-size:11px;padding:3px 9px}
+  .flag{padding:8px 12px;font-size:13px}
+  .flag svg{width:18px;height:18px}
+  .q{font-size:18px}
+  .fig{margin:16px 0 0;border-radius:13px;padding:12px}
+  .fig svg{max-width:320px}
+  .fig figcaption{margin-top:6px}
+  .opts{gap:10px;margin-top:18px}
+  .opt{padding:15px 16px;min-height:54px;border-radius:13px;font-size:15px}
+  .opt i{width:30px;height:30px;font-size:13px}
+  .opt:active{background:var(--pri-soft)}
+  .foot{margin-top:20px;padding-top:16px}
+  .btn{padding:12px 16px;border-radius:11px;font-size:14.5px}
+  .btn svg{width:18px;height:18px}
+  .btn:active:not(:disabled){transform:scale(.98)}
+  .foot .btn{flex:1}
+  .side{display:grid;gap:12px}
+  .sh{font-size:14px;margin-bottom:10px}
+  .nav{gap:8px}
+  .nb{height:46px;font-size:15px}
+  .lg{font-size:12px;margin-top:14px}
+  .lg i{width:14px;height:14px}
+  .pr{margin-top:6px}
+  dialog{border-radius:16px;padding:20px;max-width:340px}
+  dialog h2{font-size:17px}
+  .sum{gap:8px;margin-top:14px}
+  .sum div{border-radius:11px;padding:10px}
+  .sum b{font-size:22px}
+  .sum small{font-size:11px}
+  .acts{margin-top:16px}
+  .ovc{max-width:460px}
+  .ovc .logo{font-size:22px;margin-bottom:16px}
+  .ovc .logo i{width:36px;height:36px;font-size:18px}
+  .ovc h1,.ovc h2{font-size:21px}
+  .ovc ul{margin:14px 0 4px 18px;font-size:13.5px}
+  .ovc .btn{margin-top:18px}
+  .ico{width:58px;height:58px;margin:0 auto 12px}
+  .ico svg{width:30px;height:30px}
+}
+@media(max-width:700px){.q{font-size:17px}.foot .btn{padding:11px 14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-/* Ultrakeng ekran: kontentni cheklash */
+
+/* Ultrakeng ekran */
 header{padding-left:max(24px,calc((100vw - 1280px)/2));padding-right:max(24px,calc((100vw - 1280px)/2))}
 main{max-width:1280px}
 </style>
 </head>
 <body>
+<header>
+  <div class="logo"><i>★</i>Stella</div>
+  <nav>
+    <a href="Stella — Bosh sahifa.html"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Bosh sahifa</span></a>
+    <a class="on" href="Stella — Testlar.html"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg><span>Testlar</span></a>
+    <a href="Stella — Hisobotlar.html"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg><span>Hisobotlar</span></a>
+    <a href="Stella — Balans.html"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20"/><path d="M10 4v16"/><path d="M8 14h.01"/><path d="M16 14h.01"/></svg><span>Balans</span></a>
+    <a href="Stella — Sozlamalar.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Sozlamalar</span></a>
+  </nav>
+  <button class="logout"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Chiqish</span></button>
+  <button class="bell" aria-label="Bildirishnomalar"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><b>3</b></button>
+  <div class="ava">S</div>
+</header>
+
 <main>
   <div class="bar">
     <div>
@@ -196,43 +277,43 @@ tri:`<svg viewBox="0 0 300 200" role="img" aria-label="To‘g‘ri burchakli uch
 line:`<svg viewBox="0 0 300 260" role="img" aria-label="Koordinata tekisligida to‘g‘ri chiziq (0; −1) va (1; 1) nuqtalardan o‘tadi"><g stroke="var(--line)" stroke-width="1"><path d="M30 10V250M60 10V250M90 10V250M120 10V250M180 10V250M210 10V250M240 10V250M270 10V250M10 40H290M10 70H290M10 100H290M10 160H290M10 190H290M10 220H290"/></g><g stroke="var(--mut)" stroke-width="1.5"><path d="M10 130H290M150 10V250"/></g><path d="M105 250L225 10" stroke="var(--pri)" fill="none"/><circle cx="150" cy="160" r="5" fill="var(--pri)" stroke="var(--card)"/><circle cx="180" cy="100" r="5" fill="var(--pri)" stroke="var(--card)"/><text x="160" y="178">(0; −1)</text><text x="190" y="96">(1; 1)</text><text x="282" y="122" text-anchor="end">x</text><text x="158" y="22">y</text></svg>`,
 circ:`<svg viewBox="0 0 300 200" role="img" aria-label="Radiusi 5 sm bo‘lgan doira"><circle cx="150" cy="100" r="78" fill="var(--pri-soft)" stroke="var(--pri)"/><path d="M150 100H228" stroke="var(--pri)"/><circle cx="150" cy="100" r="4" fill="var(--pri)" stroke="none"/><text x="189" y="92" text-anchor="middle">r = 5 sm</text></svg>`};
 const Q=[
- {t:'2x + 7 = 19 tenglamaning ildizini toping.',o:['5','6','7','8']},
- {t:'To‘g‘ri burchakli uchburchakning katetlari 6 sm va 8 sm. Gipotenuzani toping.',f:'tri',c:'Rasm: to‘g‘ri burchakli uchburchak',o:['8 sm','10 sm','12 sm','14 sm']},
- {t:'x² − 5x + 6 = 0 kvadrat tenglamaning ildizlarini toping.',o:['2 va 3','1 va 6','−2 va −3','2 va −3']},
- {t:'Rasmda tasvirlangan to‘g‘ri chiziqning tenglamasini aniqlang.',f:'line',c:'Rasm: funksiya grafigi',o:['y = 2x − 1','y = x + 1','y = 2x + 1','y = −2x − 1']},
- {t:'O‘yin kubigi bir marta tashlanganda juft son tushish ehtimolini toping.',o:['1/6','1/3','1/2','2/3']},
- {t:'Arifmetik progressiyada a₁ = 3, d = 4 bo‘lsa, a₅ nechaga teng?',o:['15','19','23','17']},
- {t:'Rasmda radiusi 5 sm bo‘lgan doira berilgan. Uning yuzini π orqali ifodalang.',f:'circ',c:'Rasm: doira',o:['10π sm²','25π sm²','5π sm²','50π sm²']},
- {t:'log₂ 32 ifodaning qiymatini toping.',o:['4','5','6','16']},
- {t:'80 sonining 25 foizini toping.',o:['20','25','16','32']},
- {t:'f(x) = x³ funksiyaning x = 2 nuqtadagi hosilasini toping.',o:['6','8','12','3']}
+  {t:'2x + 7 = 19 tenglamaning ildizini toping.',o:['5','6','7','8']},
+  {t:'To‘g‘ri burchakli uchburchakning katetlari 6 sm va 8 sm. Gipotenuzani toping.',f:'tri',c:'Rasm: to‘g‘ri burchakli uchburchak',o:['8 sm','10 sm','12 sm','14 sm']},
+  {t:'x² − 5x + 6 = 0 kvadrat tenglamaning ildizlarini toping.',o:['2 va 3','1 va 6','−2 va −3','2 va −3']},
+  {t:'Rasmda tasvirlangan to‘g‘ri chiziqning tenglamasini aniqlang.',f:'line',c:'Rasm: funksiya grafigi',o:['y = 2x − 1','y = x + 1','y = 2x + 1','y = −2x − 1']},
+  {t:'O‘yin kubigi bir marta tashlanganda juft son tushish ehtimolini toping.',o:['1/6','1/3','1/2','2/3']},
+  {t:'Arifmetik progressiyada a₁ = 3, d = 4 bo‘lsa, a₅ nechaga teng?',o:['15','19','23','17']},
+  {t:'Rasmda radiusi 5 sm bo‘lgan doira berilgan. Uning yuzini π orqali ifodalang.',f:'circ',c:'Rasm: doira',o:['10π sm²','25π sm²','5π sm²','50π sm²']},
+  {t:'log₂ 32 ifodaning qiymatini toping.',o:['4','5','6','16']},
+  {t:'80 sonining 25 foizini toping.',o:['20','25','16','32']},
+  {t:'f(x) = x³ funksiyaning x = 2 nuqtadagi hosilasini toping.',o:['6','8','12','3']}
 ];
 const L='ABCD',N=Q.length,ans=Array(N).fill(null),flag=Array(N).fill(false);
 let cur=0,left=40*60;
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 function render(){
- const q=Q[cur];
- $('qc').innerHTML=`<div class="qh"><span class="qn">Savol ${cur+1} / ${N}</span>${q.f?'<span class="tag">Rasmli savol</span>':''}<button class="flag" id="fl" aria-pressed="${flag[cur]}"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Belgilash</button></div>
- <h2 class="q">${q.t}</h2>${q.f?`<figure class="fig">${FIG[q.f]}<figcaption>${q.c}</figcaption></figure>`:''}
- <div class="opts" role="radiogroup" aria-label="Javob variantlari">${q.o.map((o,i)=>`<button class="opt" role="radio" aria-checked="${ans[cur]===i}" data-i="${i}"><i>${L[i]}</i>${o}</button>`).join('')}</div>
- <div class="foot"><button class="btn" id="pv" ${cur===0?'disabled':''}><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Oldingi</button><button class="btn fill" id="nx">${cur===N-1?'Yakunlash':'Keyingi'}${cur===N-1?'':'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>'}</button></div>`;
- $('fl').onclick=()=>{flag[cur]=!flag[cur];render()};
- $('pv').onclick=()=>go(cur-1);
- $('nx').onclick=()=>cur===N-1?fin():go(cur+1);
- document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[cur]=+b.dataset.i;render()});
- $('nv').innerHTML=Q.map((_,i)=>`<button class="nb ${i===cur?'cur':ans[i]!=null?'done':''} ${flag[i]?'fl':''}" data-g="${i}" aria-label="${i+1}-savol${ans[i]!=null?', javob berilgan':''}${flag[i]?', belgilangan':''}" ${i===cur?'aria-current="true"':''}>${i+1}</button>`).join('');
- document.querySelectorAll('.nb').forEach(b=>b.onclick=()=>go(+b.dataset.g));
- const d=ans.filter(x=>x!=null).length;
- $('pt').textContent=d+' / '+N;$('pg2').style.width=d/N*100+'%';$('pb').style.width=(cur+1)/N*100+'%';
+  const q=Q[cur];
+  $('qc').innerHTML=`<div class="qh"><span class="qn">Savol ${cur+1} / ${N}</span>${q.f?'<span class="tag">Rasmli savol</span>':''}<button class="flag" id="fl" aria-pressed="${flag[cur]}"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Belgilash</button></div>
+  <h2 class="q">${q.t}</h2>${q.f?`<figure class="fig">${FIG[q.f]}<figcaption>${q.c}</figcaption></figure>`:''}
+  <div class="opts" role="radiogroup" aria-label="Javob variantlari">${q.o.map((o,i)=>`<button class="opt" role="radio" aria-checked="${ans[cur]===i}" data-i="${i}"><i>${L[i]}</i>${o}</button>`).join('')}</div>
+  <div class="foot"><button class="btn" id="pv" ${cur===0?'disabled':''}><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Oldingi</button><button class="btn fill" id="nx">${cur===N-1?'Yakunlash':'Keyingi'}${cur===N-1?'':'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>'}</button></div>`;
+  $('fl').onclick=()=>{flag[cur]=!flag[cur];render()};
+  $('pv').onclick=()=>go(cur-1);
+  $('nx').onclick=()=>cur===N-1?fin():go(cur+1);
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[cur]=+b.dataset.i;render()});
+  $('nv').innerHTML=Q.map((_,i)=>`<button class="nb ${i===cur?'cur':ans[i]!=null?'done':''} ${flag[i]?'fl':''}" data-g="${i}" aria-label="${i+1}-savol${ans[i]!=null?', javob berilgan':''}${flag[i]?', belgilangan':''}" ${i===cur?'aria-current="true"':''}>${i+1}</button>`).join('');
+  document.querySelectorAll('.nb').forEach(b=>b.onclick=()=>go(+b.dataset.g));
+  const d=ans.filter(x=>x!=null).length;
+  $('pt').textContent=d+' / '+N;$('pg2').style.width=d/N*100+'%';$('pb').style.width=(cur+1)/N*100+'%';
 }
 function go(i){cur=Math.min(N-1,Math.max(0,i));render();window.scrollTo({top:0,behavior:'smooth'})}
 const dlg=$('dlg');
 function fin(msg){
- const d=ans.filter(x=>x!=null).length,f=flag.filter(Boolean).length;
- $('d-t').textContent=msg?'Vaqt tugadi':'Testni yakunlaysizmi?';
- $('d-s').textContent=msg||(d<N?(N-d)+' ta savolga javob berilmagan.':'Barcha savollarga javob berildi.');
- $('s1').textContent=d;$('s2').textContent=N-d;$('s3').textContent=f;
- if(!dlg.open)dlg.showModal();
+  const d=ans.filter(x=>x!=null).length,f=flag.filter(Boolean).length;
+  $('d-t').textContent=msg?'Vaqt tugadi':'Testni yakunlaysizmi?';
+  $('d-s').textContent=msg||(d<N?(N-d)+' ta savolga javob berilmagan.':'Barcha savollarga javob berildi.');
+  $('s1').textContent=d;$('s2').textContent=N-d;$('s3').textContent=f;
+  if(!dlg.open)dlg.showModal();
 }
 $('fin').onclick=()=>fin();
 $('d-no').onclick=()=>dlg.close();
@@ -242,26 +323,26 @@ let started=false,done=false,warns=0,iv=null;
 const MAXW=3,root=document.documentElement,canFS=!!root.requestFullscreen,main=document.querySelector('main');
 main.inert=true;
 function start(){
- started=true;$('ovs').hidden=true;main.inert=false;
- if(canFS)root.requestFullscreen().catch(()=>{});
- history.pushState(null,'',location.href);
- iv=setInterval(()=>{left--;$('tm').textContent=fmt(Math.max(0,left));$('tmr').classList.toggle('low',left<=300);if(left<=0)finish('Belgilangan vaqt tugadi.')},1000);
- render();
+  started=true;$('ovs').hidden=true;main.inert=false;
+  if(canFS)root.requestFullscreen().catch(()=>{});
+  history.pushState(null,'',location.href);
+  iv=setInterval(()=>{left--;$('tm').textContent=fmt(Math.max(0,left));$('tmr').classList.toggle('low',left<=300);if(left<=0)finish('Belgilangan vaqt tugadi.')},1000);
+  render();
 }
 function violate(why){
- if(!started||done||!$('ovw').hidden)return;
- warns++;
- if(warns>=MAXW){finish('Ogohlantirishlar soni oshib ketdi, test avtomatik yakunlandi.');return}
- if(dlg.open)dlg.close();
- $('ow-r').textContent=why;$('ow-n').textContent=warns+' / '+MAXW;$('ovw').hidden=false;main.inert=true;
+  if(!started||done||!$('ovw').hidden)return;
+  warns++;
+  if(warns>=MAXW){finish('Ogohlantirishlar soni oshib ketdi, test avtomatik yakunlandi.');return}
+  if(dlg.open)dlg.close();
+  $('ow-r').textContent=why;$('ow-n').textContent=warns+' / '+MAXW;$('ovw').hidden=false;main.inert=true;
 }
 function back(){$('ovw').hidden=true;main.inert=false;if(canFS&&!document.fullscreenElement)root.requestFullscreen().catch(()=>{})}
 function finish(msg){
- if(done)return;done=true;clearInterval(iv);
- if(dlg.open)dlg.close();
- if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
- $('od-s').textContent=(msg?msg+' ':'')+'Javob berilgan: '+ans.filter(x=>x!=null).length+' / '+N+'.';
- $('ovw').hidden=true;$('ovd').hidden=false;main.inert=true;
+  if(done)return;done=true;clearInterval(iv);
+  if(dlg.open)dlg.close();
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  $('od-s').textContent=(msg?msg+' ':'')+'Javob berilgan: '+ans.filter(x=>x!=null).length+' / '+N+'.';
+  $('ovw').hidden=true;$('ovd').hidden=false;main.inert=true;
 }
 $('st').onclick=start;$('ow-b').onclick=back;
 addEventListener('beforeunload',e=>{if(started&&!done){e.preventDefault();e.returnValue=''}});
@@ -271,10 +352,10 @@ addEventListener('blur',()=>setTimeout(()=>{if(!document.hasFocus()&&!document.h
 document.addEventListener('fullscreenchange',()=>{if(canFS&&started&&!done&&!document.fullscreenElement)violate('To‘liq ekran rejimidan chiqdingiz.')});
 ['contextmenu','copy','cut','paste','dragstart'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
 document.addEventListener('keydown',e=>{
- if(!started||done||dlg.open||!$('ovw').hidden||e.target.closest('input,select,textarea'))return;
- const k=e.key.toLowerCase(),i='abcd1234'.indexOf(k);
- if(i>=0){ans[cur]=i%4;render()}
- else if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);
+  if(!started||done||dlg.open||!$('ovw').hidden||e.target.closest('input,select,textarea'))return;
+  const k=e.key.toLowerCase(),i='abcd1234'.indexOf(k);
+  if(i>=0){ans[cur]=i%4;render()}
+  else if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);
 });
 render();
 </script>
